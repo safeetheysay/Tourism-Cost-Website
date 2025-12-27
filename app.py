@@ -37,7 +37,7 @@ def admin_login():
         flash("❌ Invalid Admin Username or Password")
         return redirect(url_for('admin_login'))
     
-return render_template('adminlogin.html')
+    return render_template('admin_login.html')
 
 
 if __name__ == '__main__':
