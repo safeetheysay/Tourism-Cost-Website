@@ -1,14 +1,381 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tour Guide Project</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelPackages - Premium Travel Experiences</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/style.css' )}}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+   
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-plane"></i>
+                <span>Travel<span class="highlight">Packages</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="#packages"><i class="fas fa-suitcase"></i> Packages</a>
+                <a href="#destinations"><i class="fas fa-map-marker-alt"></i> Destinations</a>
+                <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+                <a href="{{ url_for('admin_login')}}" class="btn-admin">
+                    <i class="fas fa-user-shield"></i> Admin
+                </a>
+            </div>
+            <button class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
 
-    <link rel="stylesheet" href="{{ url_for('static',
-    filename='assets/css/main.css')}}"
-  </head>
-  <body>
-    <h3 class="he1">Welcome to the Tour Guide Website!!!</h3>
-  </body>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Discover <span class="highlight">Premium</span> Travel Experiences</h1>
+                <p class="hero-subtitle">Curated packages for every traveler - Luxury, Mid-range & Budget options</p>
+                <a href="#packages" class="btn-explore">
+                    <i class="fas fa-compass"></i> Explore Packages
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>200+</h3>
+                    <p>Destinations</p>
+                </div>
+                <div class="stat">
+                    <h3>3</h3>
+                    <p>Package Types</p>
+                </div>
+                <div class="stat">
+                    <h3>Premium</h3>
+                    <p>Experiences</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="package-types">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-crown"></i> Choose Your Experience Level</h2>
+                <p>Select from three distinct package types to match your style and budget</p>
+            </div>
+            <div class="types-grid">
+                <div class="type-card luxury">
+                    <div class="type-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Luxury</h3>
+                    <p>5-star hotels, private transfers, exclusive experiences, premium services</p>
+                    <div class="type-features">
+                        <span><i class="fas fa-check"></i> VIP Treatment</span>
+                        <span><i class="fas fa-check"></i> Private Guides</span>
+                        <span><i class="fas fa-check"></i> Fine Dining</span>
+                    </div>
+                </div>
+                <div class="type-card midrange">
+                    <div class="type-icon">
+                        <i class="fas fa-hotel"></i>
+                    </div>
+                    <h3>Mid-range</h3>
+                    <p>4-star hotels, comfortable stays, great value, perfect balance</p>
+                    <div class="type-features">
+                        <span><i class="fas fa-check"></i> Quality Hotels</span>
+                        <span><i class="fas fa-check"></i> Group Tours</span>
+                        <span><i class="fas fa-check"></i> Good Dining</span>
+                    </div>
+                </div>
+                <div class="type-card budget">
+                    <div class="type-icon">
+                        <i class="fas fa-campground"></i>
+                    </div>
+                    <h3>Budget</h3>
+                    <p>Affordable stays, local experiences, maximum value, essential comforts</p>
+                    <div class="type-features">
+                        <span><i class="fas fa-check"></i> Budget Hotels</span>
+                        <span><i class="fas fa-check"></i> Local Transport</span>
+                        <span><i class="fas fa-check"></i> Street Food</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="packages-section" id="packages">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-suitcase-rolling"></i> Featured Travel Packages</h2>
+                <p>Handpicked experiences from around the world</p>
+            </div>
+
+          
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <span class="filter-label"><i class="fas fa-filter"></i> Filter:</span>
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="luxury">Luxury</button>
+                    <button class="filter-btn" data-filter="midrange">Mid-range</button>
+                    <button class="filter-btn" data-filter="budget">Budget</button>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="packageSearch" placeholder="Search packages...">
+                </div>
+            </div>
+
+          
+            <div class="packages-grid">
+             
+                <div class="package-card luxury" data-title="maldives luxury beach">
+                    <div class="card-badge luxury">Luxury</div>
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Maldives Luxury">
+                    </div>
+                    <div class="card-content">
+                        <h3>Maldives Paradise Escape</h3>
+                        <p class="card-destination">
+                            <i class="fas fa-map-marker-alt"></i> Maldives
+                        </p>
+                        <p class="card-desc">Overwater villas with private pools, spa treatments, and gourmet dining</p>
+                        <div class="card-details">
+                            <span><i class="fas fa-calendar"></i> 7 Days</span>
+                            <span><i class="fas fa-user"></i> 2 People</span>
+                        </div>
+                        <div class="card-price">
+                            <div class="price-label">Starting from</div>
+                            <div class="price-amount">$4,999</div>
+                            <button class="btn-view">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+              
+                <div class="package-card midrange" data-title="bali adventure">
+                    <div class="card-badge midrange">Mid-range</div>
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bali">
+                    </div>
+                    <div class="card-content">
+                        <h3>Bali Cultural Adventure</h3>
+                        <p class="card-destination">
+                            <i class="fas fa-map-marker-alt"></i> Bali, Indonesia
+                        </p>
+                        <p class="card-desc">Temples, rice terraces, traditional dance shows, and beach relaxation</p>
+                        <div class="card-details">
+                            <span><i class="fas fa-calendar"></i> 10 Days</span>
+                            <span><i class="fas fa-user"></i> 2 People</span>
+                        </div>
+                        <div class="card-price">
+                            <div class="price-label">Starting from</div>
+                            <div class="price-amount">$1,299</div>
+                            <button class="btn-view">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+           
+                <div class="package-card budget" data-title="thailand backpacking">
+                    <div class="card-badge budget">Budget</div>
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Thailand">
+                    </div>
+                    <div class="card-content">
+                        <h3>Thailand Backpacking Tour</h3>
+                        <p class="card-destination">
+                            <i class="fas fa-map-marker-alt"></i> Thailand
+                        </p>
+                        <p class="card-desc">Street food tours, temple visits, island hopping, and night markets</p>
+                        <div class="card-details">
+                            <span><i class="fas fa-calendar"></i> 14 Days</span>
+                            <span><i class="fas fa-user"></i> Solo</span>
+                        </div>
+                        <div class="card-price">
+                            <div class="price-label">Starting from</div>
+                            <div class="price-amount">$699</div>
+                            <button class="btn-view">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+              
+                <div class="package-card luxury" data-title="swiss alps">
+                    <div class="card-badge luxury">Luxury</div>
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Swiss Alps">
+                    </div>
+                    <div class="card-content">
+                        <h3>Swiss Alps Luxury Retreat</h3>
+                        <p class="card-destination">
+                            <i class="fas fa-map-marker-alt"></i> Swiss Alps
+                        </p>
+                        <p class="card-desc">Private chalets, ski-in/ski-out, gourmet mountain dining, spa</p>
+                        <div class="card-details">
+                            <span><i class="fas fa-calendar"></i> 8 Days</span>
+                            <span><i class="fas fa-user"></i> 4 People</span>
+                        </div>
+                        <div class="card-price">
+                            <div class="price-label">Starting from</div>
+                            <div class="price-amount">$5,499</div>
+                            <button class="btn-view">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="package-card midrange" data-title="japan cultural">
+                    <div class="card-badge midrange">Mid-range</div>
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Japan">
+                    </div>
+                    <div class="card-content">
+                        <h3>Japan Cultural Journey</h3>
+                        <p class="card-destination">
+                            <i class="fas fa-map-marker-alt"></i> Tokyo & Kyoto
+                        </p>
+                        <p class="card-desc">Temples, sushi making, bullet train, traditional ryokan stay</p>
+                        <div class="card-details">
+                            <span><i class="fas fa-calendar"></i> 12 Days</span>
+                            <span><i class="fas fa-user"></i> 2 People</span>
+                        </div>
+                        <div class="card-price">
+                            <div class="price-label">Starting from</div>
+                            <div class="price-amount">$2,499</div>
+                            <button class="btn-view">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+               
+                <div class="package-card budget" data-title="vietnam exploration">
+                    <div class="card-badge budget">Budget</div>
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Vietnam">
+                    </div>
+                    <div class="card-content">
+                        <h3>Vietnam Exploration</h3>
+                        <p class="card-destination">
+                            <i class="fas fa-map-marker-alt"></i> Vietnam
+                        </p>
+                        <p class="card-desc">Ha Long Bay cruise, street food tour, motorbike adventure, homestays</p>
+                        <div class="card-details">
+                            <span><i class="fas fa-calendar"></i> 15 Days</span>
+                            <span><i class="fas fa-user"></i> Solo/Group</span>
+                        </div>
+                        <div class="card-price">
+                            <div class="price-label">Starting from</div>
+                            <div class="price-amount">$899</div>
+                            <button class="btn-view">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-all">
+                <a href="#" class="btn-view-all">
+                    <i class="fas fa-list"></i> View All Packages
+                </a>
+            </div>
+        </div>
+    </section>
+
+   
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-globe-americas"></i> Popular Destinations</h2>
+                <p>Explore our most sought-after travel destinations</p>
+            </div>
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1534008897995-27a23e859048?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Paris">
+                    <div class="destination-content">
+                        <h3>Paris</h3>
+                        <p>3 Packages Available</p>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bali">
+                    <div class="destination-content">
+                        <h3>Bali</h3>
+                        <p>5 Packages Available</p>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1513407030348-c983a97b98d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Japan">
+                    <div class="destination-content">
+                        <h3>Japan</h3>
+                        <p>4 Packages Available</p>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Thailand">
+                    <div class="destination-content">
+                        <h3>Thailand</h3>
+                        <p>6 Packages Available</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <i class="fas fa-plane"></i>
+                        <span>Travel<span class="highlight">Packages</span></span>
+                    </div>
+                    <p>Premium travel experiences curated by experts. Luxury, Mid-range, and Budget packages available.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#packages">All Packages</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#">Luxury Packages</a></li>
+                        <li><a href="#">Budget Packages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@travelpackages.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TravelPackages. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+   <script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+</body>
 </html>
