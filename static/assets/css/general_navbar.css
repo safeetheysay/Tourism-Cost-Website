@@ -1,0 +1,145 @@
+/* =========================
+   CUTE NAVBAR - FUNKY THEME FIXED
+========================= */
+.cute-nav {
+    background: rgba(15, 15, 20, 0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+/* CONTAINER */
+.cute-nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+/* LOGO */
+.cute-nav .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    -webkit-background-clip: text;
+    /* -webkit-text-fill-color: transparent; */
+}
+.cute-nav .logo i {
+    color: #ff416c;
+    filter: drop-shadow(0 0 8px #ff4b2b);
+}
+
+/* NAV LINKS */
+.cute-nav .nav-links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+.cute-nav .nav-links a {
+    position: relative;
+    color: #f4f4f4;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+}
+.cute-nav .nav-links a:hover {
+    background: rgba(255,65,108,0.15);
+    transform: translateY(-2px) scale(1.05);
+    color: #ff416c;
+}
+.cute-nav .nav-links a.active {
+    background: rgba(255,65,108,0.25);
+    box-shadow: inset 0 0 0 1px rgba(255,65,108,0.35);
+    color: #ff416c;
+}
+
+/* ADMIN BUTTON */
+.cute-nav .btn-admin {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: #fff !important;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(255,65,108,0.4);
+    transition: all 0.3s ease;
+}
+.cute-nav .btn-admin:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 16px 40px rgba(255,65,108,0.6);
+}
+
+/* MOBILE TOGGLE */
+.cute-nav .menu-toggle {
+    display: none; /* hide on large screens */
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.cute-nav .menu-toggle i {
+    color: #f4f4f4;
+    font-size: 1.5rem;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    /* Show hamburger */
+    .cute-nav .menu-toggle {
+        display: block;
+    }
+
+    /* Hide nav-links by default */
+    .cute-nav .nav-links { 
+        position: absolute;
+        top: 100%;
+        left:0;
+        right:0;
+        background: rgba(15,15,20,0.95);
+        flex-direction: column;
+        align-items:center;
+        gap:1rem;
+        padding:1rem 0;
+        display:none;
+        transition: all 0.3s ease;
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    /* Show nav-links when active */
+    .cute-nav .nav-links.active { 
+        display:flex;
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Plane flying above the logo */
+.cute-nav .logo {
+    position: relative; /* needed for absolute plane */
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* Animate the plane a bit above the text */
+.cute-nav .logo i.fa-plane {
+    position: relative;
+    top: -8px; /* moves it up above text */
+    font-size: 1.6rem;
+    color: #ff416c;
+    filter: drop-shadow(0 0 8px #ff4b2b);
+    animation: plane-fly 2s ease-in-out infinite alternate;
+}
+
+/* Plane floating animation */
+@keyframes plane-fly {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(-5deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
