@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | TravelPackages</title>
+
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/admin_login.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    {% include "includes/admin_navbar.html" %}
+   
+    <section class="admin-login-section">
+        <div class="container">
+
+       
+            <div class="admin-login-card" style="text-align:center; padding-bottom:2rem;">
+
+                <div class="admin-login-header">
+                    <i class="fas fa-user-shield"></i>
+                    <h2>Admin Dashboard</h2>
+                    <p>Manage Travel Packages - Add, Update, Delete</p>
+                </div>
+
+                <div class="card-details" style="justify-content:center; gap:2rem; flex-wrap:wrap; margin-top:1.5rem;">
+                    <div>
+                        <strong>Username:</strong> <p>{{ admin.username.capitalize() }}</p>
+                    </div>
+                    <div>
+                        <strong>Role:</strong> <p>ADMIN</p>
+                    </div>
+                    
+                </div>
+
+                
+                <div class="cards-grid" style="margin-top:2rem;">
+                {% for package in packages %}
+                    <div class="card card-mid">
+                        <div class="card-content" style="text-align:center;">
+                            <i class="fas fa-plus-circle" style="font-size:2.5rem; color:#00c6ff; margin-bottom:1rem;"></i>
+                            <h3>Add Package</h3>
+                            <p>Create a new travel package for your site</p>
+                            <a href="{{ url_for('admin_add_package') }}"><button>Add</button></a>
+                        </div>
+                    </div>
+
+                  
+                    <div class="card card-luxury">
+                        <div class="card-content" style="text-align:center;">
+                            <i class="fas fa-edit" style="font-size:2.5rem; color:#ff416c; margin-bottom:1rem;"></i>
+                            <h3>Update Package</h3>
+                            <p>Edit existing travel packages and their details</p>
+                            <a href="{{ url_for('admin_update_package', package_id=package.package_id) }}"><button>Update</button></a>
+                        </div>
+                    </div>
+
+                  
+                    <div class="card card-budget">
+                        <div class="card-content" style="text-align:center;">
+                            <i class="fas fa-trash-alt" style="font-size:2.5rem; color:#7fff00; margin-bottom:1rem;"></i>
+                            <h3>Delete Package</h3>
+                            <p>Remove outdated or incorrect travel packages</p>
+                            <a href="{{ url_for('admin_delete_package', package_id=package.package_id) }}"><button>Delete</button></a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>

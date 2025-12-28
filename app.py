@@ -28,7 +28,7 @@ def admin_login():
         username = request.form['username']
         password = request.form['password']
 
-        cursor.execute("SELECT * WHERE username=%s AND password=%s", (username, password))
+        cursor.execute("SELECT * FROM users WHERE username=%s AND password=%s", (username, password))
         user = cursor.fetchone()
 
         if user:
@@ -46,7 +46,7 @@ def admin_login():
     
     return render_template('admin_login.html')
 
-@app.route('/admin_dashboard', methods=['GET' 'POST'] )
+@app.route('/admin_dashboard', methods=['GET' ,'POST'] )
 def admin_dashboard():
     if 'user_id' not in session or session['role'] != 'admin':
         return redirect(url_for('admin_login'))
@@ -54,21 +54,21 @@ def admin_dashboard():
     conn = get_db_connection()
     cursor = conn.cursor(dictionary=True)
 
-    cursor.execute("SELECT id, username, email, phone, cnic, role, picture FROM users WHERE role = 'user' ORDER BY username")
+    cursor.execute("SELECT id, username FROM users WHERE role = 'user' ORDER BY username")
     users = cursor.fetchall()
 
-    cursor.execute("""
-        SELECT f.id, f.message, f.email, f.created_at, u.username
-        FROM feedbacks f
-        JOIN users u ON f.user_id = u.id
-        ORDER BY f.created_at DESC
-    """)
-    feedbacks = cursor.fetchall()
-    
+    cursor.execute("SELECT package_id, title, package_tier FROM packages ORDER BY updated_at DESC")
+    packages = cursor.fetchall()
+
+    admin_info = {
+        'username': session.get('username'),
+        'id': session.get('user_id')
+    }
+
     cursor.close()
     conn.close()
 
-    return render_template('AdminHome.html', users=users, feedbacks=feedbacks)
+    return render_template('Admin_Dashboard.html', users=users, admin=admin_info,  packages=packages)
 
 
 @app.route('/admin/update/<int:package_id>', methods=['GET', 'POST'])
@@ -98,7 +98,7 @@ def admin_update_package(package_id):
             is_featured=%s,
             is_active=%s,
             updated_at=NOW()
-            WHERE id=%s
+            WHERE package_id=%s
         """, (
             request.form['title'],
             request.form['destination'],
@@ -120,20 +120,20 @@ def admin_update_package(package_id):
         conn.commit()
         return redirect(url_for('admin_dashboard'))
 
-    cursor.execute("SELECT * FROM packages WHERE id=%s", (package_id,))
+    cursor.execute("SELECT * FROM packages WHERE package_id=%s", (package_id,))
     package = cursor.fetchone()
 
-    return render_template('Add_Package.html', package=package)
+    return render_template('Add_Package.html', package_id=package_id)
 
 @app.route('/admin/delete_package/<int:package_id>')
-def admin_delete_package(package__id):
+def admin_delete_package(package_id):
     if 'user_id' not in session or session.get('role') != 'admin':
         return redirect(url_for('admin_login'))
     
     conn = get_db_connection()
     cursor = conn.cursor()
     
-    cursor.execute("DELETE FROM packages WHERE id = %s", (package__id,))
+    cursor.execute("DELETE FROM packages WHERE package_id = %s", (package_id,))
     
     conn.commit()
     cursor.close()
@@ -145,9 +145,9 @@ def admin_delete_package(package__id):
 @app.route('/admin/add_package', methods=['GET', 'POST'])
 def admin_add_package():
 
-    if 'user_id' not in session or sessio['role'] != 'admin':
+    if 'user_id' not in session or session['role'] != 'admin':
         flash ("Please Login as Admin First.")
-        return redirect(url__for('admin_login'))
+        return redirect(url_for('admin_login'))
     
     conn = get_db_connection()
     cursor = conn.cursor(dictionary=True)
