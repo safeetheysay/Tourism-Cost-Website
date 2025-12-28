@@ -11,15 +11,7 @@
 </head>
 <body>
 
-    <!-- Reuse NAVBAR -->
-    <nav class="navbar">
-        <div class="container">
-            <a href="{{ url_for('index') }}" class="logo">
-                <i class="fas fa-plane"></i>
-                <span>Travel<span class="highlight">Packages</span></span>
-            </a>
-        </div>
-    </nav>
+   {% include "includes/admin_navbar.html" %}
 
     <!-- ADMIN LOGIN SECTION -->
     <section class="admin-login-section">

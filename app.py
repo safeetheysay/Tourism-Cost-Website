@@ -71,8 +71,7 @@ def admin_dashboard():
     cursor.close()
     conn.close()
 
-    return render_template('AdminHome.html', users=users, pending_recipes=pending_recipes, approved_recipes=approved_recipes,rejected_recipes=rejected_recipes,
-                           feedbacks=feedbacks)
+    return render_template('AdminHome.html', users=users, feedbacks=feedbacks)
 
 
 if __name__ == '__main__':
