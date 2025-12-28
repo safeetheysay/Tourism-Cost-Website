@@ -1,7 +1,7 @@
 from flask import Flask, render_template, flash, request,redirect, url_for, session
 import mysql.connector
 import os
-
+import datetime
 
 app = Flask(__name__)
 app.secret_key = 'secret123'
@@ -57,7 +57,7 @@ def admin_dashboard():
     cursor.execute("SELECT id, username FROM users WHERE role = 'user' ORDER BY username")
     users = cursor.fetchall()
 
-    cursor.execute("SELECT package_id, title, package_tier FROM packages ORDER BY updated_at DESC")
+    cursor.execute("SELECT * FROM packages ORDER BY updated_at DESC")
     packages = cursor.fetchall()
 
     admin_info = {
@@ -68,7 +68,7 @@ def admin_dashboard():
     cursor.close()
     conn.close()
 
-    return render_template('Admin_Dashboard.html', users=users, admin=admin_info,  packages=packages)
+    return render_template('Admin_Dashboard.html', users=users, admin=admin_info, packages=packages)
 
 
 @app.route('/admin/update/<int:package_id>', methods=['GET', 'POST'])
@@ -191,7 +191,7 @@ def admin_add_package():
 
         return redirect(url_for('admin_add_package'))
 
-    return render_template('admin_add_package.html')
+    return render_template('Add_Package.html')
         
 
 if __name__ == '__main__':

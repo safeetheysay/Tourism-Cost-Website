@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add New Package | TravelPackages</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/style.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    body {
+        background: #111;
+        color: #fff;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .dashboard-wrapper {
+        max-width: 1400px;
+        margin: auto;
+        padding: 2rem;
+    }
+
+    h2 {
+        margin-bottom: 1.5rem;
+    }
+
+    .add-package-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem 1rem; /* vertical and horizontal gap */
+        background: #1a1a1a;
+        padding: 2rem;
+        border-radius: 16px;
+    }
+
+    .form-group {
+        flex: 1 1 30%; /* three fields per row */
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group-full {
+        flex: 1 1 100%;
+    }
+
+    label {
+        margin-bottom: 0.3rem;
+        font-size: 0.9rem;
+        color: #ccc;
+    }
+
+    input, select, textarea {
+        padding: 0.5rem;
+        border-radius: 8px;
+        border: none;
+        background: #222;
+        color: #fff;
+        font-size: 0.9rem;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    input[type="file"] {
+        padding: 0.3rem;
+    }
+
+    .btn-submit {
+        margin-top: 1rem;
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(135deg,#ff416c,#ff4b2b);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(255,65,108,0.3);
+    }
+
+</style>
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+    <h2>Add New Travel Package</h2>
+    <form class="add-package-form" method="POST" enctype="multipart/form-data">
+        
+        <div class="form-group">
+            <label for="title">Package Title</label>
+            <input type="text" name="title" id="title" required>
+        </div>
+
+        <div class="form-group">
+            <label for="destination">Destination</label>
+            <input type="text" name="destination" id="destination" required>
+        </div>
+
+        <div class="form-group">
+            <label for="country">Country</label>
+            <input type="text" name="country" id="country" required>
+        </div>
+
+        <div class="form-group">
+            <label for="package_tier">Package Tier</label>
+            <select name="package_tier" id="package_tier">
+                <option value="budget">Budget</option>
+                <option value="midrange">Midrange</option>
+                <option value="luxury">Luxury</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Price</label>
+            <input type="number" name="price" id="price" required>
+        </div>
+
+        <div class="form-group">
+            <label for="duration_days">Duration (days)</label>
+            <input type="number" name="duration_days" id="duration_days">
+        </div>
+
+        <div class="form-group">
+            <label for="best_time">Best Time to Visit</label>
+            <input type="text" name="best_time" id="best_time">
+        </div>
+
+        <div class="form-group">
+            <label for="weather">Weather</label>
+            <input type="text" name="weather" id="weather">
+        </div>
+
+        <div class="form-group">
+            <label for="is_featured">Featured?</label>
+            <select name="is_featured" id="is_featured">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="is_active">Active?</label>
+            <select name="is_active" id="is_active">
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="image">Package Image</label>
+            <input type="file" name="image" id="image">
+        </div>
+
+        <div class="form-group-full">
+            <label for="description">Description</label>
+            <textarea name="description" id="description" rows="3"></textarea>
+        </div>
+
+        <div class="form-group-full">
+            <label for="inclusions">Inclusions</label>
+            <textarea name="inclusions" id="inclusions" rows="2"></textarea>
+        </div>
+
+        <div class="form-group-full">
+            <label for="exclusions">Exclusions</label>
+            <textarea name="exclusions" id="exclusions" rows="2"></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Add Package</button>
+
+    </form>
+</div>
+
+</body>
+</html>
