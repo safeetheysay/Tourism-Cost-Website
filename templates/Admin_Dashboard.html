@@ -59,7 +59,7 @@
                         <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
                     </a>
                     <a href="{{ url_for('admin_delete_package', package_id=package.package_id) }}">
-                        <button class="btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                        <button class="btn-delete" onclick="return confirm('Do you want to Detele this Package?');"><i class="fas fa-trash"></i> Delete</button>
                     </a>
                 </div>
             </div>

@@ -17,6 +17,13 @@ def get_db_connection():
     )
     return conn
 
+app.config['UPLOAD_FOLDER'] = 'static/uploads/packages'
+app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024 # This means 16 MB
+app.config['ALLOWED_EXTENSIONS'] = {'jpg', 'png', 'jpeg', 'gif'}
+def allowed_file(filename):
+    return '.' in filename and \
+        filename.rsplit('.', 1)[1].lower() in app.config['ALLOWED_EXTENSIONS']
+
 @app.route('/')
 def index():
 
@@ -102,28 +109,26 @@ def manage_inactive():
 
 @app.route('/admin/update/<int:package_id>', methods=['GET', 'POST'])
 def admin_update_package(package_id):
-    # Check admin login
+
     if 'user_id' not in session or session.get('role') != 'admin':
         return redirect(url_for('admin_login'))
 
     conn = get_db_connection()
     cursor = conn.cursor(dictionary=True)
 
-    # Fetch the existing package
     cursor.execute("SELECT * FROM packages WHERE package_id=%s", (package_id,))
     package = cursor.fetchone()
 
     next_page = request.args.get('next', url_for('admin_dashboard'))
 
     if not package:
-        flash("❌ Package not found!")
         cursor.close()
         conn.close()
+        flash("❌ Package not found!")
         return redirect(url_for('admin_dashboard'))
 
     if request.method == 'POST':
         try:
-            # Get form data
             title = request.form['title']
             destination = request.form['destination']
             country = request.form['country']
@@ -135,34 +140,35 @@ def admin_update_package(package_id):
             weather = request.form.get('weather')
             inclusions = request.form.get('inclusions')
             exclusions = request.form.get('exclusions')
-            # Properly cast TINYINT fields
             is_featured = int(request.form.get('is_featured', package['is_featured']))
             is_active = int(request.form.get('is_active', package['is_active']))
 
-            # ===== IMAGE HANDLING =====
-            picture_path = package['image']  # keep old image by default
+            picture_path = package['image']
+            file = request.files.get('image')
 
-            if 'image' in request.files:
-                file = request.files['image']
-                if file and file.filename != '':
-                    filename = secure_filename(file.filename)
-                    unique_name = f"package_{session['username']}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
-                    upload_dir = 'static/uploads/packages'
-                    os.makedirs(upload_dir, exist_ok=True)
-                    filepath = os.path.join(upload_dir, unique_name)
-                    file.save(filepath)
+            if file and file.filename != '':
+                filename = secure_filename(file.filename)
+                upload_dir = 'static/uploads/packages'
+                os.makedirs(upload_dir, exist_ok=True)
 
-                    # Resize image
-                    try:
-                        img = Image.open(filepath)
-                        img.thumbnail((600, 600))
-                        img.save(filepath)
-                    except:
-                        pass
+                unique_name = f"package_{session['username']}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
+                filepath = os.path.join(upload_dir, unique_name)
+                file.save(filepath)
 
-                    picture_path = f"uploads/packages/{unique_name}"
+                try:
+                    img = Image.open(filepath)
+                    img.thumbnail((600, 600))
+                    img.save(filepath)
+                except:
+                    pass
 
-            # Update the package in DB
+                if package['image']:
+                    old_path = os.path.join('static', package['image'])
+                    if os.path.exists(old_path):
+                        os.remove(old_path)
+
+                picture_path = f"uploads/packages/{unique_name}"
+
             cursor.execute("""
                 UPDATE packages SET
                     title=%s,
@@ -188,18 +194,17 @@ def admin_update_package(package_id):
             ))
 
             conn.commit()
-            flash("✅ Package updated successfully!", "success")
+            flash("✅ Package updated successfully!")
             return redirect(next_page)
 
         except Exception as e:
             conn.rollback()
-            flash(f"❌ Error updating package: {str(e)}", "danger")
+            flash(f"❌ Error updating package: {str(e)}")
 
         finally:
             cursor.close()
             conn.close()
 
-    # GET request – render the form with existing package data
     cursor.close()
     conn.close()
     return render_template('Edit_Package.html', package=package)
@@ -220,7 +225,7 @@ def admin_delete_package(package_id):
     conn.close()
     
     flash("✅ Recipe deleted successfully!")
-    return redirect(url_for('View_Packages.html'))
+    return redirect(url_for('admin_dashboard'))
 
 @app.route('/admin/add_package', methods=['GET', 'POST'])
 def admin_add_package():
@@ -244,8 +249,8 @@ def admin_add_package():
         weather = request.form.get('weather')
         inclusions = request.form.get('inclusions')
         exclusions = request.form.get('exclusions')
-        is_featured = int(request.form.get('is_featured', package['is_featured']))
-        is_active = int(request.form.get('is_active', package['is_active']))
+        is_featured = int(request.form.get('is_featured', 0))
+        is_active = int(request.form.get('is_active', 1))
 
         updated_at = datetime.datetime.now()
 
@@ -298,7 +303,7 @@ def admin_add_package():
             cursor.close()
             conn.close()
 
-        return redirect(url_for('admin_add_package'))
+        return redirect(url_for('admin_add_package',))
 
     return render_template('Add_Package.html')
 
