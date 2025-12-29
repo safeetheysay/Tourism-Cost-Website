@@ -58,7 +58,10 @@
 
                 <p class="card-price">Best time: <span>{{ package.best_time or 'Anytime' }}</span></p>
 
-                <button >View Details</button>
+              <a class="btn btn-primary" href="{{ url_for('view_details', package_id=package.package_id) }}">
+    View Details
+</a>
+
             </div>
         </div>
         {% endfor %}

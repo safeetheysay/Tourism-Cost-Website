@@ -33,7 +33,7 @@ def index():
     cursor.execute("SELECT * FROM packages")
     packages = cursor.fetchall()
 
-    return render_template('index.html', packages=packages)
+    return render_template('index.html', packages=packages, home=True)
 
 @app.route('/admin_login', methods=['GET', 'POST']) 
 def admin_login():
@@ -61,7 +61,7 @@ def admin_login():
             flash("❌ Invalid Admin Username or Password")
             return redirect(url_for('admin_login'))
     
-    return render_template('admin_login.html')
+    return render_template('admin_login.html', admin=True)
 
 @app.route('/admin_dashboard', methods=['GET' ,'POST'] )
 def admin_dashboard():
@@ -306,6 +306,20 @@ def admin_add_package():
         return redirect(url_for('admin_add_package',))
 
     return render_template('Add_Package.html')
+
+
+@app.route('/view_details/<int:package_id>', methods=['GET', 'POST'])
+def view_details(package_id):
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM packages WHERE package_id=%s", (package_id,))
+    package = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return render_template('View_Packages.html', package=package, package_id=package_id, home=True)
 
 @app.route('/logout', methods=['GET', 'POST'])
 def logout():

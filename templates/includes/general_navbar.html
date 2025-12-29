@@ -7,16 +7,19 @@
             <i class="fas fa-plane"></i>
             <span >Travel<span class="highlight">Packages</span></span>
         </a>
-
         <div class="nav-links">
-            <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
-            <a href="#packages"><i class="fas fa-suitcase"></i> Packages</a>
-            <a href="#destinations"><i class="fas fa-map-marker-alt"></i> Destinations</a>
+        {% if admin %}
+            <a href="{{ url_for('index')}}" class="active"><i class="fas fa-home"></i> Home</a>
+        {% endif %}
+        
+        {% if home %}
+            
             <a href="#about"><i class="fas fa-info-circle"></i> About</a>
-
+            
             <a href="{{ url_for('admin_login')}}" class="btn-admin">
-                <i class="fas fa-user-shield"></i> Admin
+                <i class="fas fa-user-shield"></i> Login
             </a>
+        {% endif %}
         </div>
 
         <button class="menu-toggle">

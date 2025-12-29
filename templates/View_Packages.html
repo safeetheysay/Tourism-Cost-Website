@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Package Details | TravelPackages</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/view_package.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+</head>
+<body>
+    {% include "includes/general_navbar.html" %}
+
+<div class="container">
+    <div class="package-wrapper">
+        <div class="package-image">
+            {% if package.image %}
+                <img src="{{ url_for('static', filename=package.image) }}" alt="{{ package.title }}">
+            {% else %}
+                <img src="{{ url_for('static', filename='assets/img/no-image.png') }}" alt="No Image">
+            {% endif %}
+        </div>
+
+        <div class="package-details">
+            <div class="package-header">
+                <h2>{{ package.title }}</h2>
+                <p>{{ package.destination }} · {{ package.country }}</p>
+            </div>
+
+            <div class="package-tags">
+                <span>{{ package.package_tier | capitalize }}</span>
+            </div>
+
+            <div class="package-info">
+                <span><i class="fas fa-clock"></i> {{ package.duration_days }} days</span>
+                <span><i class="fas fa-money-bill-wave"></i> ${{ package.price }}</span>
+                <span><i class="fas fa-sun"></i> Best Time: {{ package.best_time or 'Anytime' }}</span>
+                <span><i class="fas fa-cloud"></i> Weather: {{ package.weather or 'Varies' }}</span>
+                <span><i class="fas fa-star"></i> Featured: {{ 'Yes' if package.is_featured else 'No' }}</span>
+                <span><i class="fas fa-check-circle"></i> Active: {{ 'Yes' if package.is_active else 'No' }}</span>
+            </div>
+
+            <div class="section">
+                <p class="section-title">Description</p>
+                <p>{{ package.description or 'No description provided.' }}</p>
+            </div>
+
+            <div class="section">
+                <p class="section-title">Inclusions</p>
+                <p>{{ package.inclusions or 'None' }}</p>
+            </div>
+
+            <div class="section">
+                <p class="section-title">Exclusions</p>
+                <p>{{ package.exclusions or 'None' }}</p>
+            </div>
+
+            <a class="back-btn" href="{{ url_for('index') }}"><i class="fas fa-arrow-left"></i> Back to Packages</a>
+        </div>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+</body>
+</html>

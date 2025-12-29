@@ -1,0 +1,401 @@
+    body {
+        background: #111;
+        color: #fff;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: auto;
+        padding: 2rem;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+
+    .package-wrapper {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 2rem;
+        background: #1a1a1a;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+        height: 85vh; /* almost fills the viewport */
+    }
+
+    .package-image {
+        flex: 0 0 50%;
+        height: 100%; /* full height of the wrapper */
+        overflow: hidden;
+    }
+
+    .package-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .package-details {
+        flex: 1 1 50%;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        justify-content: flex-start;
+        overflow-y: auto; /* scroll if content too tall */
+    }
+
+    .package-header h2 {
+        margin: 0;
+        font-size: 2.2rem;
+    }
+
+    .package-header p {
+        margin: 0.3rem 0;
+        color: #ccc;
+        font-size: 1.1rem;
+    }
+
+    .package-tags span {
+        background: #333;
+        padding: 0.3rem 0.8rem;
+        border-radius: 12px;
+        margin-right: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .package-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    .package-info span {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .section {
+        line-height: 1.5;
+    }
+
+    .section-title {
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+        font-size: 1.05rem;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.7rem 1.4rem;
+        background: linear-gradient(135deg,#ff416c,#ff4b2b);
+        border-radius: 30px;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        width: fit-content;
+        font-size: 0.95rem;
+    }
+
+    .back-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(255,65,108,0.4);
+    }
+
+    @media (max-width: 1000px) {
+        .package-wrapper {
+            flex-direction: column;
+            height: auto;
+        }
+
+        .package-image, .package-details {
+            flex: 1 1 100%;
+            height: auto;
+        }
+    }
+
+    /* Header and Titles */
+.package-header h2 {
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.package-header p {
+    color: #ffcc80; /* soft warm accent */
+    font-size: 1.1rem;
+}
+
+/* Tags */
+.package-tags span {
+    background: linear-gradient(135deg, #42a5f5, #478ed1);
+    color: #fff;
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    margin-right: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Info Section */
+.package-info span {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.package-info span i {
+    color: #ff6b81; /* subtle icon color accent */
+}
+
+.package-info span:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Section Titles */
+.section-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    background: linear-gradient(90deg, #ffb347, #ffcc33);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Section Text */
+.section p {
+    color: #ddd;
+    line-height: 1.6;
+}
+
+/* Back Button */
+.back-btn {
+    background: linear-gradient(135deg,#42e695,#3bb2b8);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(66, 230, 149, 0.4);
+}
+
+/* Optional: subtle hover effect on wrapper */
+.package-wrapper:hover {
+    box-shadow: 0 10px 40px rgba(255, 65, 108, 0.4);
+}
+
+<style>
+    body {
+        background: #111;
+        color: #fff;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: auto;
+        padding: 2rem;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+
+    .package-wrapper {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 2rem;
+        background: #1a1a1a;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+        height: 85vh; /* almost fills the viewport */
+    }
+
+    .package-image {
+        flex: 0 0 50%;
+        height: 100%; /* full height of the wrapper */
+        overflow: hidden;
+    }
+
+    .package-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .package-details {
+        flex: 1 1 50%;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        justify-content: flex-start;
+        overflow-y: auto; /* scroll if content too tall */
+    }
+
+    .package-header h2 {
+        margin: 0;
+        font-size: 2.2rem;
+    }
+
+    .package-header p {
+        margin: 0.3rem 0;
+        color: #ccc;
+        font-size: 1.1rem;
+    }
+
+    .package-tags span {
+        background: #333;
+        padding: 0.3rem 0.8rem;
+        border-radius: 12px;
+        margin-right: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .package-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    .package-info span {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .section {
+        line-height: 1.5;
+    }
+
+    .section-title {
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+        font-size: 1.05rem;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.7rem 1.4rem;
+        background: linear-gradient(135deg,#ff416c,#ff4b2b);
+        border-radius: 30px;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        width: fit-content;
+        font-size: 0.95rem;
+    }
+
+    .back-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(255,65,108,0.4);
+    }
+
+    @media (max-width: 1000px) {
+        .package-wrapper {
+            flex-direction: column;
+            height: auto;
+        }
+
+        .package-image, .package-details {
+            flex: 1 1 100%;
+            height: auto;
+        }
+    }
+
+    /* Header and Titles */
+.package-header h2 {
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.package-header p {
+    color: #ffcc80; /* soft warm accent */
+    font-size: 1.1rem;
+}
+
+/* Tags */
+.package-tags span {
+    background: linear-gradient(135deg, #42a5f5, #478ed1);
+    color: #fff;
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    margin-right: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Info Section */
+.package-info span {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.4rem 0.8rem;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.package-info span i {
+    color: #ff6b81; /* subtle icon color accent */
+}
+
+.package-info span:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Section Titles */
+.section-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    background: linear-gradient(90deg, #ffb347, #ffcc33);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Section Text */
+.section p {
+    color: #ddd;
+    line-height: 1.6;
+}
+
+/* Back Button */
+.back-btn {
+    background: linear-gradient(135deg,#42e695,#3bb2b8);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(66, 230, 149, 0.4);
+}
+
+/* Optional: subtle hover effect on wrapper */
+.package-wrapper:hover {
+    box-shadow: 0 10px 40px rgba(255, 65, 108, 0.4);
+}
+
