@@ -1,173 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Admin Dashboard | TravelPackages</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | TravelPackages</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/style.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/admin_dashboard.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <style>
-        
-        .dashboard-wrapper {
-            max-width: 1400px;
-            margin: auto;
-            padding: 2rem;
-        }
-
-        .dashboard-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 2.5rem;
-        }
-
-        .dashboard-header h2 {
-            font-size: 2.4rem;
-        }
-
-        .admin-meta {
-            display: flex;
-            gap: 2rem;
-            color: #aaa;
-        }
-
-        .btn-primary {
-            padding: 0.7rem 1.4rem;
-            border-radius: 30px;
-            border: none;
-            background: linear-gradient(135deg,#ff416c,#ff4b2b);
-            color: #fff;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        
-        .packages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .package-card {
-            background: #111;
-            border-radius: 18px;
-            overflow: hidden;
-            transition: 0.3s;
-        }
-
-        .package-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 50px rgba(255,65,108,0.25);
-        }
-
-        .package-body {
-            padding: 1.5rem;
-        }
-
-        .package-body h3 {
-            margin-bottom: 0.4rem;
-        }
-
-        .package-body p {
-            font-size: 0.9rem;
-            color: #aaa;
-        }
-
-        .tier-badge {
-            display: inline-block;
-            margin-top: 0.6rem;
-            padding: 0.3rem 0.7rem;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        .budget { background:#32cd32; color:#111; }
-        .midrange { background:#0072ff; }
-        .luxury { background:#ff416c; }
-
-        .package-actions {
-            display: flex;
-            gap: 0.6rem;
-            margin-top: 1.2rem;
-        }
-
-        .package-actions a button {
-            flex: 1;
-            padding: 0.45rem;
-            border-radius: 30px;
-            border: none;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .btn-edit {
-            background:#222;
-            color:#fff;
-        }
-
-        .btn-delete {
-            background:#ff4b2b;
-            color:#fff;
-        }
-    </style>
 </head>
-
-<body>
 
 {% include "includes/admin_navbar.html" %}
 
-<div class="dashboard-wrapper">
+<body>
 
-    
-    <div class="dashboard-header">
-        <div>
-            <h2>Admin Dashboard</h2>
-            <div class="admin-meta">
-                <span><i class="fas fa-user-shield"></i> {{ admin.username.capitalize() }}</span>
-                <span>Role: ADMIN</span>
-            </div>
-        </div>
+<div class="container">
 
+    <header>
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, {{ admin.username.capitalize() }}</p>
+        <p>Manage Packages below!</p>
         <a href="{{ url_for('admin_add_package') }}">
-            <button class="btn-primary">
-                <i class="fas fa-plus"></i> View All Packages
-            </button>
+            <button class="btn-primary"><i class="fas fa-plus"></i> Add New Package</button>
         </a>
-        <a href="{{ url_for('admin_add_package') }}">
-            <button class="btn-primary">
-                <i class="fas fa-plus"></i> Add New Package
-            </button>
-        </a>
-    </div>
+    </header>
 
-    <div class="packages-grid">
-<p>Total packages: {{ packages|length }}</p>
+    <div class="cards-grid">
 
         {% for package in packages %}
-        <div class="package-card">
-            <div class="package-body">
+        <div class="card 
+            {% if package.package_tier.lower() == 'luxury' %}card-luxury{% endif %}
+            {% if package.package_tier.lower() == 'midrange' %}card-mid{% endif %}
+            {% if package.package_tier.lower() == 'budget' %}card-budget{% endif %}">
+
+            {% if package.image %}
+            <img src="{{ url_for('static', filename=package.image) }}" alt="{{ package.title }}">
+            {% else %}
+            <img src="{{ url_for('static', filename='assets/img/no-image.png') }}" alt="No Image">
+            {% endif %}
+
+            <div class="card-content">
                 <h3>{{ package.title }}</h3>
                 <p>{{ package.destination }} · {{ package.country }}</p>
-<div>{{ package.image }}</div>
 
+                <div class="card-tags">
+                    <span>{{ package.package_tier | capitalize }}</span>
+                </div>
 
-                <span class="tier-badge {{ package.package_tier }}">
-                    {{ package.package_tier.upper() }}
-                </span>
+                <div class="card-details">
+                    <span><i class="fas fa-clock"></i> {{ package.duration_days }} days</span>
+                    <span><i class="fas fa-money-bill-wave"></i> ${{ package.price }}</span>
+                </div>
+
+                <p class="card-price">Best time: <span>{{ package.best_time or 'Anytime' }}</span></p>
 
                 <div class="package-actions">
                     <a href="{{ url_for('admin_update_package', package_id=package.package_id) }}">
-                        <button class="btn-edit">
-                            <i class="fas fa-edit"></i> Edit
-                        </button>
+                        <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
                     </a>
                     <a href="{{ url_for('admin_delete_package', package_id=package.package_id) }}">
-                        <button class="btn-delete">
-                            <i class="fas fa-trash"></i> Delete
-                        </button>
+                        <button class="btn-delete"><i class="fas fa-trash"></i> Delete</button>
                     </a>
                 </div>
             </div>
@@ -178,5 +70,6 @@
 
 </div>
 
+<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
 </body>
 </html>

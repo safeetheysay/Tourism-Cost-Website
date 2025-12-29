@@ -6,19 +6,20 @@
 <title>Funky Travel Explorer</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <link href="{{ url_for('static', filename='assets/css/style.css')}}" rel="stylesheet">
-
-
 </head>
 
 {% include "includes/general_navbar.html" %}
+
 <body>
 
 <header>
-    <h1>Funky Travel Explorer</h1>
+    <h1>Travel Explorer</h1>
     <p>Discover your next adventure — Luxury, Mid-range, or Budget</p>
 </header>
 
 <div class="container">
+
+    <!-- Filter buttons -->
     <div class="filters">
         <button class="active" data-filter="all">All</button>
         <button data-filter="luxury">Luxury</button>
@@ -26,69 +27,45 @@
         <button data-filter="budget">Budget</button>
     </div>
 
+    <!-- Packages grid -->
     <div class="cards-grid">
+        {% for package in packages %}
+        <div class="card 
+            {% if package.package_tier.lower() == 'luxury' %}card-luxury{% endif %}
+            {% if package.package_tier.lower() == 'midrange' %}card-mid{% endif %}
+            {% if package.package_tier.lower() == 'budget' %}card-budget{% endif %}">
+            
+            <!-- Image -->
+            {% if package.image %}
+            <img src="{{ url_for('static', filename=package.image) }}" alt="{{ package.title }}">
+            {% else %}
+            <img src="{{ url_for('static', filename='assets/img/no-image.png') }}" alt="No Image">
+            {% endif %}
 
-        <!-- LUXURY CARD -->
-        <div class="card card-luxury">
-            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Maldives Luxury">
+            <!-- Card content -->
             <div class="card-content">
+                <h3>{{ package.title }}</h3>
+                <p>{{ package.destination }} · {{ package.country }}</p>
+
                 <div class="card-tags">
-                    <span>Luxury</span>
-                    <span>Beach</span>
+                    <span>{{ package.package_tier | capitalize }}</span>
                 </div>
-                <h3>Maldives Paradise Escape</h3>
-                <p>Overwater villas, spa, gourmet dining</p>
+
                 <div class="card-details">
-                    <span><i class="fas fa-calendar"></i> Dec-Apr</span>
-                    <span><i class="fas fa-cloud-sun"></i> 28°C</span>
+                    <span><i class="fas fa-clock"></i> {{ package.duration_days }} days</span>
+                    <span><i class="fas fa-money-bill-wave"></i> ${{ package.price }}</span>
                 </div>
-                <div class="card-price">$4,999 <span>per 2 ppl</span></div>
-                <button>View Details</button>
+
+                <p class="card-price">Best time: <span>{{ package.best_time or 'Anytime' }}</span></p>
+
+                <button >View Details</button>
             </div>
         </div>
-
-        <!-- MID-RANGE CARD -->
-        <div class="card card-mid">
-            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="Bali Midrange">
-            <div class="card-content">
-                <div class="card-tags">
-                    <span>Mid-range</span>
-                    <span>Cultural</span>
-                </div>
-                <h3>Bali Cultural Adventure</h3>
-                <p>Temples, rice terraces, traditional shows</p>
-                <div class="card-details">
-                    <span><i class="fas fa-calendar"></i> May-Sep</span>
-                    <span><i class="fas fa-cloud-sun"></i> 27°C</span>
-                </div>
-                <div class="card-price">$1,299 <span>per 2 ppl</span></div>
-                <button>View Details</button>
-            </div>
-        </div>
-
-        <!-- BUDGET CARD -->
-        <div class="card card-budget">
-            <img src="https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=800&q=80" alt="Thailand Budget">
-            <div class="card-content">
-                <div class="card-tags">
-                    <span>Budget</span>
-                    <span>Adventure</span>
-                </div>
-                <h3>Thailand Backpacking Tour</h3>
-                <p>Street food, temples, island hopping</p>
-                <div class="card-details">
-                    <span><i class="fas fa-calendar"></i> Nov-Mar</span>
-                    <span><i class="fas fa-cloud-sun"></i> 30°C</span>
-                </div>
-                <div class="card-price">$699 <span>per person</span></div>
-                <button>View Details</button>
-            </div>
-        </div>
-
+        {% endfor %}
     </div>
+
 </div>
 
-
-<script src="{{ url_for( 'static', filename='assets/js/main.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
 </body>
 </html>

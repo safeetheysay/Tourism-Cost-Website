@@ -19,3 +19,18 @@ filterButtons.forEach(btn => {
         });
     });
 });
+
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.cute-nav .nav-links');
+
+menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+const links = document.querySelectorAll('.cute-nav .nav-links a');
+
+links.forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+    });
+});

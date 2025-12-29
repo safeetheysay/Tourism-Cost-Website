@@ -2,6 +2,9 @@ from flask import Flask, render_template, flash, request,redirect, url_for, sess
 import mysql.connector
 import os
 import datetime
+from PIL import Image 
+from werkzeug.utils import secure_filename
+
 
 app = Flask(__name__)
 app.secret_key = 'secret123'
@@ -16,7 +19,14 @@ def get_db_connection():
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM packages")
+    packages = cursor.fetchall()
+
+    return render_template('index.html', packages=packages)
 
 @app.route('/admin_login', methods=['GET', 'POST']) 
 def admin_login():
@@ -80,6 +90,9 @@ def admin_update_package(package_id):
     conn = get_db_connection()
     cursor = conn.cursor(dictionary=True)
 
+    cursor.execute("SELECT * FROM packages WHERE package_id=%s", (package_id,))
+    package = cursor.fetchall()
+
     if request.method == 'POST':
         cursor.execute("""
             UPDATE packages SET
@@ -118,12 +131,12 @@ def admin_update_package(package_id):
         ))
 
         conn.commit()
-        return redirect(url_for('admin_dashboard'))
+        return redirect(url_for('admin_dashboard', package_id=package_id))
 
     cursor.execute("SELECT * FROM packages WHERE package_id=%s", (package_id,))
     package = cursor.fetchone()
 
-    return render_template('Add_Package.html', package_id=package_id)
+    return render_template('Edit_Package.html', package_id=package_id, package=package)
 
 @app.route('/admin/delete_package/<int:package_id>')
 def admin_delete_package(package_id):
@@ -146,9 +159,9 @@ def admin_delete_package(package_id):
 def admin_add_package():
 
     if 'user_id' not in session or session['role'] != 'admin':
-        flash ("Please Login as Admin First.")
+        flash("Please login as admin first.")
         return redirect(url_for('admin_login'))
-    
+
     conn = get_db_connection()
     cursor = conn.cursor(dictionary=True)
 
@@ -157,42 +170,41 @@ def admin_add_package():
         destination = request.form['destination']
         country = request.form['country']
         description = request.form.get('description')
-        package_tier = request.form['package_tier']  # 'budget', 'midrange', 'luxury'
+        package_tier = request.form['package_tier']
         price = request.form['price']
         duration_days = request.form.get('duration_days', 7)
         best_time = request.form.get('best_time')
         weather = request.form.get('weather')
         inclusions = request.form.get('inclusions')
         exclusions = request.form.get('exclusions')
-        image = request.form.get('image')
         is_featured = 1 if request.form.get('is_featured') else 0
         is_active = 1 if request.form.get('is_active') else 0
         updated_at = datetime.datetime.now()
 
-        picture_path = user['picture']
+        # ===== IMAGE UPLOAD =====
+        picture_path = None
 
-        if 'picture' in request.files:
-            file = request.files['picture']
-            if file and file.filename != '' and allowed_file(file.filename):
-                if user['picture']:
-                    old_image_path = os.path.join('static', user['picture'])
-                    if os.path.exists(old_image_path):
-                        os.remove(old_image_path)
-                
+        if 'image' in request.files:
+            file = request.files['image']
+            if file and file.filename != '':
                 filename = secure_filename(file.filename)
-                unique_filename = f"admin_{username}_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
-                filepath = os.path.join('static/uploads/users', unique_filename)
-                os.makedirs(os.path.dirname(filepath), exist_ok=True)
+                unique_name = f"package_{session['username']}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
+
+                upload_dir = 'static/uploads/packages'
+                os.makedirs(upload_dir, exist_ok=True)
+
+                filepath = os.path.join(upload_dir, unique_name)
                 file.save(filepath)
 
+                # Resize image
                 try:
                     img = Image.open(filepath)
-                    img.thumbnail((500, 500))
+                    img.thumbnail((600, 600))
                     img.save(filepath)
                 except:
                     pass
 
-                picture_path = f"uploads/users/{unique_filename}"
+                picture_path = f"uploads/packages/{unique_name}"
 
         try:
             cursor.execute("""
@@ -203,20 +215,25 @@ def admin_add_package():
                 ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
             """, (
                 title, destination, country, description, package_tier, price,
-                duration_days, best_time, weather, inclusions, exclusions, image,
-                is_featured, is_active, updated_at
+                duration_days, best_time, weather, inclusions, exclusions,
+                picture_path, is_featured, is_active, updated_at
             ))
+
             conn.commit()
-            flash("Package added successfully!", "success")
+            flash("✅ Package added successfully!", "success")
+
         except Exception as e:
             conn.rollback()
-            flash(f"Error adding package: {str(e)}", "danger")
+            flash(f"❌ Error adding package: {str(e)}", "danger")
+
         finally:
             cursor.close()
+            conn.close()
 
         return redirect(url_for('admin_add_package'))
 
     return render_template('Add_Package.html')
+
         
 
 if __name__ == '__main__':

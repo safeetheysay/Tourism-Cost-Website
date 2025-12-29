@@ -75,9 +75,7 @@ header p { font-size:1.1rem; color:#aaa; margin-top:0.5rem; }
 .card-content h3 { font-size:1.4rem; margin-bottom:0.3rem; }
 .card-content p { font-size:0.9rem; color:#aaa; margin-bottom:0.6rem; }
 
-/* ===========================
-   CARD TAGS / INFO
-=========================== */
+
 .card-tags {
     display:flex;
     flex-wrap:wrap;

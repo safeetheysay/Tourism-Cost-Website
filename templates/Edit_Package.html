@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add New Package | TravelPackages</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/edit_package.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+{% include "includes/admin_navbar.html" %}
+</head>
+<body>
+
+<div class="dashboard-wrapper">
+    <h2>Edit Travel Package</h2>
+    <form class="add-package-form" method="POST" enctype="multipart/form-data">
+        
+        <div class="form-group">
+            <label for="title">Package Title</label>
+            <input type="text" name="title" id="title" value="{{ package.title }}">
+        </div>
+
+        <div class="form-group">
+            <label for="destination">Destination</label>
+            <input type="text" name="destination" id="destination" value="{{ package.destination }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="country">Country</label>
+            <input type="text" name="country" id="country" value="{{ package.country }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="package_tier">Package Tier</label>
+            <select name="package_tier" id="package_tier" value="{{ package.package_tier }}">
+                <option value="budget">Budget</option>
+                <option value="midrange">Midrange</option>
+                <option value="luxury">Luxury</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Price</label>
+            <input type="number" name="price" id="price" value="{{ package.price }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="duration_days">Duration (days)</label>
+            <input type="number" name="duration_days" id="duration_days" value="{{ package.duration_days }}">
+        </div>
+
+        <div class="form-group">
+            <label for="best_time">Best Time to Visit</label>
+            <input type="text" name="best_time" id="best_time" value="{{ package.best_time }}">
+        </div>
+
+        <div class="form-group">
+            <label for="weather">Weather</label>
+            <input type="text" name="weather" id="weather" value="{{ package.weather }}">
+        </div>
+
+        <div class="form-group">
+            <label for="is_featured">Featured?</label>
+           <select name="is_featured" id="is_featured">
+    <option value="0" {% if package.is_featured == 0 %}selected{% endif %}>No</option>
+    <option value="1" {% if package.is_featured == 1 %}selected{% endif %}>Yes</option>
+</select>
+        </div>
+
+        <div class="form-group">
+            <label for="is_active">Active?</label>
+            <select name="is_active" id="is_active">
+    <option value="0" {% if package.is_active == 0 %}selected{% endif %}>No</option>
+    <option value="1" {% if package.is_active == 1 %}selected{% endif %}>Yes</option>
+</select>
+        </div>
+
+        <div class="form-group">
+            <label for="image">Package Image</label>
+            <input type="file" name="image" id="image" value="{{ package.image }}">
+        </div>
+
+        <div class="form-group-full">
+            <label for="description">Description</label>
+            <textarea name="description" id="description" rows="3" >{{ package.description }}</textarea>
+        </div>
+
+        <div class="form-group-full">
+            <label for="inclusions">Inclusions</label>
+            <textarea name="inclusions" id="inclusions" rows="2" >{{ package.inclusions }}</textarea>
+        </div>
+
+        <div class="form-group-full">
+            <label for="exclusions">Exclusions</label>
+            <textarea name="exclusions" id="exclusions" rows="2" >{{ package.exclusions }}</textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Confirm Changes</button>
+
+    </form>
+</div>
+<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+
+</body>
+</html>
