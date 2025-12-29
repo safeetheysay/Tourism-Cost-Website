@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inactive Packages | TravelPackages</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/admin_dashboard.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+{% include "includes/admin_navbar.html" %}
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Inactive Packages</h1>
+        <p>Welcome, {{ admin.username.capitalize() }}</p>
+        <p>Manage Inactive Packages below!</p>
+        <a href="{{ url_for('admin_add_package') }}">
+            <button class="btn-primary"><i class="fas fa-plus"></i> Add New Package</button>
+        </a>
+    </header>
+
+    <div class="cards-grid">
+
+        {% for package in packages %}
+        <div class="card 
+            {% if package.package_tier.lower() == 'luxury' %}card-luxury{% endif %}
+            {% if package.package_tier.lower() == 'midrange' %}card-mid{% endif %}
+            {% if package.package_tier.lower() == 'budget' %}card-budget{% endif %}">
+
+            {% if package.image %}
+            <img src="{{ url_for('static', filename=package.image) }}" alt="{{ package.title }}">
+            {% else %}
+            <img src="{{ url_for('static', filename='assets/img/no-image.png') }}" alt="No Image">
+            {% endif %}
+
+            <div class="card-content">
+                <h3>{{ package.title }}</h3>
+                <p>{{ package.destination }} · {{ package.country }}</p>
+
+                <div class="card-tags">
+                    <span>{{ package.package_tier | capitalize }}</span>
+                </div>
+
+                <div class="card-details">
+                    <span><i class="fas fa-clock"></i> {{ package.duration_days }} days</span>
+                    <span><i class="fas fa-money-bill-wave"></i> ${{ package.price }}</span>
+                </div>
+
+                <p class="card-price">Best time: <span>{{ package.best_time or 'Anytime' }}</span></p>
+
+                <div class="package-actions">
+                    <a href="{{ url_for('admin_update_package', package_id=package.package_id,next=url_for('manage_inactive')) }}">
+                        <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                    </a>
+                    <a href="{{ url_for('admin_delete_package', package_id=package.package_id) }}">
+                        <button class="btn-delete"><i class="fas fa-trash"></i> Delete</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+</body>
+</html>

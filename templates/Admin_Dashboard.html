@@ -55,7 +55,7 @@
                 <p class="card-price">Best time: <span>{{ package.best_time or 'Anytime' }}</span></p>
 
                 <div class="package-actions">
-                    <a href="{{ url_for('admin_update_package', package_id=package.package_id) }}">
+                    <a href="{{ url_for('admin_update_package', package_id=package.package_id,next=url_for('admin_dashboard'))  }}">
                         <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
                     </a>
                     <a href="{{ url_for('admin_delete_package', package_id=package.package_id) }}">

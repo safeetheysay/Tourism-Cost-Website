@@ -3,7 +3,7 @@
 
 <nav class="navbar cute-nav">
     <div class="container">
-        <a href="#" class="logo">
+        <a href="{{ url_for('admin_dashboard')}}" class="logo">
             <i class="fas fa-plane"></i>
             <span >Travel<span class="highlight">Packages</span></span>
         </a>
@@ -12,12 +12,18 @@
             <!-- <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
             <a href="#packages"><i class="fas fa-suitcase"></i> Packages</a>
             <a href="#destinations"><i class="fas fa-map-marker-alt"></i> Destinations</a> -->
-            <a href="#"><i class="fas fa-user"></i> Register</a> 
+            
+            <a href="{{ url_for('manage_inactive')}}" class="btn-admin">
+                <i class="fas fa-home"></i> Inactive
 
+            </a> 
             <a href="{{ url_for('admin_dashboard')}}" class="btn-admin">
                 <i class="fas fa-home"></i> Home
 
-            </a>
+            </a> 
+            <a href="{{ url_for('logout')}} "><i class="fa-solid fa-door-open"></i> Logout</a> 
+
+            
         </div>
 
         <button class="menu-toggle">
