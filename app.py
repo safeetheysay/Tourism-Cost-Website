@@ -169,6 +169,31 @@ def admin_add_package():
         is_active = 1 if request.form.get('is_active') else 0
         updated_at = datetime.datetime.now()
 
+        picture_path = user['picture']
+
+        if 'picture' in request.files:
+            file = request.files['picture']
+            if file and file.filename != '' and allowed_file(file.filename):
+                if user['picture']:
+                    old_image_path = os.path.join('static', user['picture'])
+                    if os.path.exists(old_image_path):
+                        os.remove(old_image_path)
+                
+                filename = secure_filename(file.filename)
+                unique_filename = f"admin_{username}_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
+                filepath = os.path.join('static/uploads/users', unique_filename)
+                os.makedirs(os.path.dirname(filepath), exist_ok=True)
+                file.save(filepath)
+
+                try:
+                    img = Image.open(filepath)
+                    img.thumbnail((500, 500))
+                    img.save(filepath)
+                except:
+                    pass
+
+                picture_path = f"uploads/users/{unique_filename}"
+
         try:
             cursor.execute("""
                 INSERT INTO packages (

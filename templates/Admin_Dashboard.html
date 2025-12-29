@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* ===== DASHBOARD LAYOUT ===== */
+        
         .dashboard-wrapper {
             max-width: 1400px;
             margin: auto;
@@ -42,7 +42,7 @@
             cursor: pointer;
         }
 
-        /* ===== PACKAGES GRID ===== */
+        
         .packages-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -121,7 +121,7 @@
 
 <div class="dashboard-wrapper">
 
-    <!-- HEADER -->
+    
     <div class="dashboard-header">
         <div>
             <h2>Admin Dashboard</h2>
@@ -151,6 +151,8 @@
             <div class="package-body">
                 <h3>{{ package.title }}</h3>
                 <p>{{ package.destination }} · {{ package.country }}</p>
+<div>{{ package.image }}</div>
+
 
                 <span class="tier-badge {{ package.package_tier }}">
                     {{ package.package_tier.upper() }}
