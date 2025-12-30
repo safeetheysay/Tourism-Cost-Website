@@ -35,7 +35,23 @@ def index():
 
     return render_template('index.html', packages=packages, home=True)
 
+@app.route('/user_profile', methods=['GET','POST'])
+def profile():
+    if 'user_id' not in session or session['role'] != 'user':
+        flash("❌ Please Login as User First!")
+        return redirect(url_for('user_login'))
 
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM users WHERE username=%s OR email=%s" (username,email,))
+    user = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return render_template('Profile.html')
+    
 @app.route('/user_login', methods=['GET', 'POST'])
 def user_login():
     if request.method == 'POST':
@@ -61,7 +77,7 @@ def user_login():
             flash("❌ Invalid Username or Password")
             return redirect(url_for('user_login'))
     
-    return render_template('user_login.html')
+    return render_template('user_login.html', user=True)
 
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -96,7 +112,7 @@ def register():
         conn = get_db_connection()
         cursor = conn.cursor()
 
-        cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
+        cursor.execute("SELECT * FROM users WHERE username = %s OR email=%s" , (username,email,))
         if cursor.fetchone():
             flash("❌ Username already exists")
             cursor.close()

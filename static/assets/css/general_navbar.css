@@ -190,3 +190,61 @@
 
     .hamburger { display:block; }
 }
+
+
+/* =========================
+   LOGIN DROPDOWN
+========================= */
+.login-dropdown {
+    position: relative;
+}
+
+.login-dropdown .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Dropdown box */
+.login-dropdown .dropdown-menu {
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background: rgba(15,15,20,0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    padding: 0.6rem;
+    min-width: 180px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.08);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.25s ease;
+    z-index: 1000;
+}
+
+/* Dropdown items */
+.login-dropdown .dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    color: #f4f4f4;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: 0.25s;
+}
+
+.login-dropdown .dropdown-menu a:hover {
+    background: rgba(255,65,108,0.2);
+    color: #ff416c;
+}
+
+/* Show dropdown */
+.login-dropdown.active .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}

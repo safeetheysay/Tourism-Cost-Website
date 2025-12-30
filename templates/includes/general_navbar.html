@@ -8,17 +8,30 @@
             <span >Travel<span class="highlight">Packages</span></span>
         </a>
         <div class="nav-links">
-        {% if admin %}
+        {% if admin or user %}
             <a href="{{ url_for('index')}}" class="active"><i class="fas fa-home"></i> Home</a>
         {% endif %}
         
-        {% if home %}
+        {% if home or admin or user  %}
             
             <a href="{{ url_for('register')}}"><i class="fas fa-user"></i> Register</a>
             
-            <a href="{{ url_for('admin_login')}}" class="btn-admin">
-                <i class="fas fa-user-shield"></i> Login
-            </a>
+            <div class="login-dropdown">
+    <button class="btn-admin dropdown-toggle">
+        <i class="fas fa-user"></i> Login
+        <i class="fas fa-chevron-down"></i>
+    </button>
+
+    <div class="dropdown-menu">
+        <a href="{{ url_for('user_login') }}">
+            <i class="fas fa-user"></i> User Login
+        </a>
+        <a href="{{ url_for('admin_login') }}">
+            <i class="fas fa-user-shield"></i> Admin Login
+        </a>
+    </div>
+</div>
+
         {% endif %}
         </div>
 

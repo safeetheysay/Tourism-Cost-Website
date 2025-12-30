@@ -34,3 +34,18 @@ links.forEach(link => {
         navLinks.classList.remove('active');
     });
 });
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const dropdown = document.querySelector(".login-dropdown");
+    const toggle = dropdown.querySelector(".dropdown-toggle");
+
+    toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle("active");
+    });
+
+    document.addEventListener("click", () => {
+        dropdown.classList.remove("active");
+    });
+});
