@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register User | TravelPackages</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/user_login.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+{% include "includes/general_navbar.html" %}
+
+<section class="admin-login-section">
+    <div class="container">
+
+        <!-- Wider card -->
+        <div class="admin-login-card" style="max-width: 720px;">
+
+            <div class="admin-login-header">
+                <i class="fas fa-user-plus"></i>
+                <h2>User Registration</h2>
+                <p>Create your account to explore packages</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data" class="admin-login-form">
+
+                <!-- ROW 1 -->
+                <div style="display:flex; gap:1rem;">
+                    <div style="flex:1;">
+                        <label>Username</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" name="username" placeholder="Username" required>
+                        </div>
+                    </div>
+
+                    <div style="flex:1;">
+                        <label>Email</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" name="email" placeholder="Email address" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROW 2 -->
+                <div style="display:flex; gap:1rem;">
+                    <div style="flex:1;">
+                        <label>Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" name="password" placeholder="Password" required>
+                        </div>
+                    </div>
+
+                    <div style="flex:1;">
+                        <label>Phone</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-phone"></i>
+                            <input type="text" name="phone" placeholder="03XXXXXXXXX" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROW 3 -->
+                <div style="display:flex; gap:1rem;">
+                    <div style="flex:1;">
+                        <label>CNIC</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-id-card"></i>
+                            <input type="text" name="cnic" placeholder="XXXXX-XXXXXXX-X" required>
+                        </div>
+                    </div>
+
+                    <div style="flex:1;">
+                        <label>Profile Picture</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-image"></i>
+                            <input type="file" name="picture" accept="image/*">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-explore full">
+                    <i class="fas fa-user-check"></i>
+                    Register Account
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

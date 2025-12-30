@@ -1,0 +1,232 @@
+/* ===========================
+   GLOBAL RESET & BASE
+=========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    color: #f8fafc;
+}
+
+/* ===========================
+   ADMIN LOGIN SECTION
+=========================== */
+.admin-login-section {
+    padding: 6rem 1rem;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===========================
+   LIVING LOGIN CARD (THE STAR)
+=========================== */
+.admin-login-card {
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+    background: #020617;
+    border-radius: 16px;
+    padding: 2.6rem;
+    overflow: hidden;
+    animation: breathe 5s ease-in-out infinite;
+}
+
+/* AURORA BORDER */
+.admin-login-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(
+        120deg,
+        #3b82f6,
+        #22d3ee,
+        #a855f7,
+        #3b82f6
+    );
+    background-size: 300% 300%;
+    animation: auroraMove 6s linear infinite;
+    z-index: -1;
+}
+
+/* CARD INNER MASK */
+.admin-login-card::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: #020617;
+    z-index: -1;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+.admin-login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.admin-login-header i {
+    font-size: 2.4rem;
+    color: #60a5fa;
+    margin-bottom: 0.6rem;
+}
+
+.admin-login-header h2 {
+    font-size: 1.7rem;
+    font-weight: 600;
+}
+
+.admin-login-header p {
+    font-size: 0.85rem;
+    color: #cbd5f5;
+}
+
+/* ===========================
+   FORM ELEMENTS
+=========================== */
+.admin-login-form label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.78rem;
+    color: #e5e7eb;
+}
+
+.input-wrapper {
+    position: relative;
+    margin-bottom: 1.3rem;
+}
+
+.input-wrapper i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 0.75rem 0.8rem 0.75rem 2.6rem;
+    border-radius: 10px;
+      border: 1px solid transparent;
+    background: linear-gradient(#020617, #020617) padding-box,
+                linear-gradient(135deg, #3b82f6, #a855f7) border-box;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+    color: #f8fafc;
+    transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    background: radial-gradient(
+        circle at top left,
+        rgba(59,130,246,0.14),
+        #020617 60%
+    );
+    box-shadow:
+        0 0 0 1px #3b82f6,
+        0 0 30px rgba(59,130,246,0.45);
+}
+
+/* ===========================
+   ACTIONS
+=========================== */
+.admin-actions {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    margin: 1.4rem 0;
+    color: #cbd5f5;
+}
+
+.admin-actions a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.admin-actions a:hover {
+    text-decoration: underline;
+}
+
+/* ===========================
+   LOGIN BUTTON (DANGEROUS)
+=========================== */
+.btn-explore.full {
+    position: relative;
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: #ffffff;
+    font-weight: 600;
+    overflow: hidden;
+    transition: transform 0.15s ease;
+}
+
+.btn-explore.full:hover {
+    transform: translateY(-1px);
+}
+
+.btn-explore.full::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.3),
+        transparent
+    );
+    transform: translateX(-100%);
+}
+
+.btn-explore.full:hover::before {
+    animation: shine 0.9s ease;
+}
+
+/* ===========================
+   MICRO FLOATING GLOW
+=========================== */
+.admin-login-card:hover {
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,0.05),
+        0 50px 120px rgba(59,130,246,0.25);
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+@keyframes auroraMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes breathe {
+    0%, 100% {
+        box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    50% {
+        box-shadow: 0 45px 120px rgba(59,130,246,0.35);
+    }
+}
+
+@keyframes shine {
+    to { transform: translateX(100%); }
+}

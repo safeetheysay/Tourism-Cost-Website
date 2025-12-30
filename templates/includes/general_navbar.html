@@ -14,7 +14,7 @@
         
         {% if home %}
             
-            <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+            <a href="{{ url_for('register')}}"><i class="fas fa-user"></i> Register</a>
             
             <a href="{{ url_for('admin_login')}}" class="btn-admin">
                 <i class="fas fa-user-shield"></i> Login

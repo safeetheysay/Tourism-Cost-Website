@@ -1,7 +1,7 @@
 from flask import Flask, render_template, flash, request,redirect, url_for, session
 import mysql.connector
 import os
-import datetime
+from datetime import datetime
 from PIL import Image 
 from werkzeug.utils import secure_filename
 
@@ -34,6 +34,87 @@ def index():
     packages = cursor.fetchall()
 
     return render_template('index.html', packages=packages, home=True)
+
+
+@app.route('/user_login', methods=['GET', 'POST'])
+def user_login():
+    if request.method == 'POST':
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+        
+        username = request.form['username']
+        password = request.form['password']
+
+        cursor.execute("SELECT * FROM users WHERE username=%s AND password=%s AND role='user'", (username, password))
+        user = cursor.fetchone()
+
+        if user:
+            session['user_id'] = user['id']
+            session['username'] = user['username']
+            session['email'] = user['email']
+            session['role'] = user['role']
+            
+            cursor.close()
+            conn.close()
+            return redirect(url_for('profile'))
+        else:
+            flash("❌ Invalid Username or Password")
+            return redirect(url_for('user_login'))
+    
+    return render_template('user_login.html')
+
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if request.method == 'POST':
+        username = request.form['username']
+        email = request.form['email']
+        password = request.form['password']
+        phone = request.form['phone']
+        cnic = request.form['cnic']
+
+        picture_path = None
+        if 'picture' in request.files:
+            file = request.files['picture']
+            if file and allowed_file(file.filename):
+                filename = secure_filename(file.filename)
+                unique_filename = f"{username}_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
+                filepath = os.path.join('static/uploads/users', unique_filename)
+                os.makedirs(os.path.dirname(filepath), exist_ok=True)
+                file.save(filepath)
+
+                # resize to avoid oversized images
+                try:
+                    img = Image.open(filepath)
+                    img.thumbnail((500, 500))
+                    img.save(filepath)
+                except:
+                    pass
+
+                picture_path = f"uploads/users/{unique_filename}"
+
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
+        if cursor.fetchone():
+            flash("❌ Username already exists")
+            cursor.close()
+            conn.close()
+            return redirect(url_for('register'))
+
+        cursor.execute("""
+            INSERT INTO users (username, email, password, picture, phone, cnic, role)
+            VALUES (%s, %s, %s, %s, %s, %s, 'user')
+        """, (username, email, password, picture_path, phone, cnic))
+        conn.commit()
+        cursor.close()
+        conn.close()
+
+        flash("✅ Registration successful! Please login.")
+        return redirect(url_for('user_login'))
+
+    return render_template('RegUser.html')
 
 @app.route('/admin_login', methods=['GET', 'POST']) 
 def admin_login():
