@@ -49,3 +49,12 @@ document.addEventListener("DOMContentLoaded", () => {
         dropdown.classList.remove("active");
     });
 });
+
+setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(alert => {
+        alert.style.opacity = '0';
+        alert.style.transform = 'translateY(-8px)';
+        setTimeout(() => alert.remove(), 300);
+    });
+}, 3500);
+

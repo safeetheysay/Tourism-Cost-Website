@@ -8,15 +8,15 @@
             <span >Travel<span class="highlight">Packages</span></span>
         </a>
         <div class="nav-links">
-        {% if admin or user %}
+            {% if admin or user or register %}
             <a href="{{ url_for('index')}}" class="active"><i class="fas fa-home"></i> Home</a>
         {% endif %}
         
         {% if home or admin or user  %}
             
-            <a href="{{ url_for('register')}}"><i class="fas fa-user"></i> Register</a>
-            
-            <div class="login-dropdown">
+        <a href="{{ url_for('register')}}"><i class="fas fa-user"></i> Register</a>
+        {% endif %}
+        <div class="login-dropdown">
     <button class="btn-admin dropdown-toggle">
         <i class="fas fa-user"></i> Login
         <i class="fas fa-chevron-down"></i>
@@ -32,11 +32,20 @@
     </div>
 </div>
 
-        {% endif %}
-        </div>
+       
+</div>
 
-        <button class="menu-toggle">
-            <i class="fas fa-bars"></i>
-        </button>
-    </div>
+<button class="menu-toggle">
+    <i class="fas fa-bars"></i>
+</button>
+</div>
 </nav>
+{% with messages = get_flashed_messages() %}
+ {% if messages %}
+   <div class="alert alert-danger" style="margin: 20px; text-align: center;">
+     {% for message in messages %}
+       {{ message }}
+     {% endfor %}
+   </div>
+ {% endif %}
+{% endwith %}

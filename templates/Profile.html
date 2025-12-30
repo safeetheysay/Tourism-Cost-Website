@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard | TravelPackages</title>
+<title>User Dashboard | TravelPackages</title>
 
 <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/admin_dashboard.css') }}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -17,11 +17,11 @@
 <div class="container">
 
     <header>
-        <h1>Admin Dashboard</h1>
-        <p>Welcome, {{ admin.username.capitalize() }}</p>
+        <h1>User Dashboard</h1>
+        <p>Welcome, {{ user.username.capitalize() }}</p>
         <p>Manage Packages below!</p>
         <a href="{{ url_for('admin_add_package') }}">
-            <button class="btn-primary"><i class="fas fa-plus"></i> Add New Package</button>
+            <button class="btn-primary"><i class="fas fa-plus"></i> Find Packages</button>
         </a>
     </header>
 

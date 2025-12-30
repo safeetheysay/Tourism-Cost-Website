@@ -22,7 +22,7 @@
 
             </a> 
             <a href="{{ url_for('logout')}} " class="btn-admin"><i class="fa-solid fa-door-open"></i> Logout</a> 
-
+            
             
         </div>
 
@@ -31,3 +31,12 @@
         </button>
     </div>
 </nav>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="alert alert-danger" style="margin: 20px; text-align: center;">
+              {% for message in messages %}
+                {{ message }}
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}

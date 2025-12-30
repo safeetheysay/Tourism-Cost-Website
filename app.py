@@ -44,14 +44,49 @@ def profile():
     conn = get_db_connection()
     cursor = conn.cursor(dictionary=True)
 
-    cursor.execute("SELECT * FROM users WHERE username=%s OR email=%s" (username,email,))
+    username = session['username']
+    email = session['email']
+
+    cursor.execute("SELECT * FROM users WHERE username=%s OR email=%s", 
+    (username, email))
     user = cursor.fetchone()
+
+    cursor.execute("SELECT * FROM packages ORDER BY updated_at DESC ")
+    packages = cursor.fetchall()
 
     cursor.close()
     conn.close()
 
-    return render_template('Profile.html')
-    
+    return render_template('Profile.html',user=user, packages=packages)
+
+
+@app.route('/user_update_profile', methods=['GET','POST'])
+def user_update_profile():
+    if 'user_id' not in session or session['role'] != 'user':
+        flash("❌ Please Login as User First!")
+        return redirect(url_for('user_login'))
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    username = session['username']
+    email = session['email']
+
+    cursor.execute("SELECT * FROM users WHERE username=%s OR email=%s", 
+    (username, email))
+    user = cursor.fetchone()
+
+    if request.method == 'POST':
+        username = request.form['username']
+        username = request.form['email']
+        username = request.form['phone']
+        username = request.form['cnic']
+        password = request.form['password']
+    cursor.close()
+    conn.close()
+
+    return render_template('Profile.html', user=user)
+
 @app.route('/user_login', methods=['GET', 'POST'])
 def user_login():
     if request.method == 'POST':
@@ -108,11 +143,11 @@ def register():
                     pass
 
                 picture_path = f"uploads/users/{unique_filename}"
-
+  
         conn = get_db_connection()
-        cursor = conn.cursor()
+        cursor = conn.cursor(buffered=True)
 
-        cursor.execute("SELECT * FROM users WHERE username = %s OR email=%s" , (username,email,))
+        cursor.execute("SELECT * FROM users WHERE username = %s OR email=%s", (username,email,))
         if cursor.fetchone():
             flash("❌ Username already exists")
             cursor.close()
@@ -130,7 +165,7 @@ def register():
         flash("✅ Registration successful! Please login.")
         return redirect(url_for('user_login'))
 
-    return render_template('RegUser.html')
+    return render_template('RegUser.html', register=True)
 
 @app.route('/admin_login', methods=['GET', 'POST']) 
 def admin_login():
@@ -421,11 +456,16 @@ def view_details(package_id):
 @app.route('/logout', methods=['GET', 'POST'])
 def logout():
 
+    role = session.get('role')
+
     session.clear()
-
-    flash("✅ Logged Out Succesfully!")
-    return redirect(url_for('admin_login'))
-
+    flash("✅ Logged Out Succesfully!")    
+    
+    if role == 'admin':
+        return redirect(url_for('admin_login'))
+    
+    return redirect(url_for('user_login'))
+    
 
 if __name__ == '__main__':
     app.run(debug=True)

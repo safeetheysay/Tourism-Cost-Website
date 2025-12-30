@@ -248,3 +248,73 @@
     visibility: visible;
     transform: translateY(0);
 }
+
+/* =========================
+   FLASH MESSAGES (ADMIN)
+========================= */
+
+.alert {
+    margin: 1.2rem auto;
+    max-width: 90%;
+    padding: 0.9rem 1.4rem;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 500;
+    color: #fff;
+
+    background: rgba(15, 15, 20, 0.9);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 65, 108, 0.35);
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.45);
+    animation: flashSlide 0.4s ease;
+}
+
+/* Default (danger / error) */
+.alert-danger {
+    background: linear-gradient(
+        135deg,
+        rgba(239, 68, 68, 0.95),
+        rgba(255, 75, 43, 0.95)
+    );
+    box-shadow: 0 15px 45px rgba(239, 68, 68, 0.45);
+}
+
+/* Success (future proofing) */
+.alert-success {
+    background: linear-gradient(
+        135deg,
+        rgba(34, 197, 94, 0.95),
+        rgba(16, 185, 129, 0.95)
+    );
+}
+
+/* Info */
+.alert-info {
+    background: linear-gradient(
+        135deg,
+        rgba(59, 130, 246, 0.95),
+        rgba(99, 102, 241, 0.95)
+    );
+}
+
+/* Warning */
+.alert-warning {
+    background: linear-gradient(
+        135deg,
+        rgba(245, 158, 11, 0.95),
+        rgba(251, 191, 36, 0.95)
+    );
+}
+
+/* Animation */
+@keyframes flashSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
