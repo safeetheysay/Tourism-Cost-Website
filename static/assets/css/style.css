@@ -132,3 +132,57 @@ header p { font-size:1.1rem; color:#aaa; margin-top:0.5rem; }
 @media(max-width:600px){
     .card img { height:180px; }
 }
+
+/* HERO */
+.hero-section {
+    background: linear-gradient(rgba(15,15,20,0.85), rgba(15,15,20,0.85)), url('../img/hero-bg.jpg') no-repeat center center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 100px 20px;
+}
+.hero-section h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+.hero-buttons .btn {
+    margin: 10px;
+}
+
+/* ABOUT SECTION */
+.about-section {
+    padding: 80px 20px;
+    text-align: center;
+}
+.features-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+.feature-card {
+    background: rgba(255,65,108,0.05);
+    padding: 30px;
+    border-radius: 12px;
+    width: 250px;
+    transition: transform 0.3s ease;
+}
+.feature-card:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+.feature-card i {
+    color: #ff416c;
+    margin-bottom: 15px;
+}
+
+/* CTA */
+.cta-section {
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+}
+.btn-large {
+    font-size: 1.3rem;
+    padding: 15px 30px;
+}

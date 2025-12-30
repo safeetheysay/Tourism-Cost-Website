@@ -6,68 +6,191 @@
 <title>Funky Travel Explorer</title>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <link href="{{ url_for('static', filename='assets/css/style.css')}}" rel="stylesheet">
+<style>
+/* Hero Banner */
+.hero-section {
+    background: linear-gradient(rgba(15,15,20,0.6), rgba(15,15,20,0.6)), url('../img/hero-bg.jpg') no-repeat center center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 120px 20px;
+    position: relative;
+}
+.hero-section h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    animation: fadeInDown 1s ease-in-out;
+}
+.hero-section p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    animation: fadeInUp 1.2s ease-in-out;
+}
+.hero-buttons .btn {
+    margin: 10px;
+}
+
+/* Fade animations */
+@keyframes fadeInDown { 0% {opacity:0; transform: translateY(-30px);} 100% {opacity:1; transform:translateY(0);} }
+@keyframes fadeInUp { 0% {opacity:0; transform: translateY(30px);} 100% {opacity:1; transform:translateY(0);} }
+
+/* About & Features */
+.about-section, .features-section {
+    padding: 80px 20px;
+    text-align: center;
+}
+.features-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+.feature-card {
+    background: rgba(255,65,108,0.05);
+    padding: 30px;
+    border-radius: 12px;
+    width: 250px;
+    transition: transform 0.3s ease;
+    color: #fff;
+}
+.feature-card:hover { transform: translateY(-5px) scale(1.05); }
+.feature-card i { color: #ff416c; margin-bottom: 15px; font-size: 2rem; }
+
+/* Featured Packages Preview */
+.featured-packages {
+    background: rgba(15,15,20,0.9);
+    padding: 80px 20px;
+    color: #fff;
+    text-align: center;
+}
+.featured-cards {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none; /* Firefox */
+}
+.featured-cards::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+.featured-card {
+    min-width: 280px;
+    background: rgba(255,65,108,0.05);
+    border-radius: 12px;
+    padding: 20px;
+    flex-shrink: 0;
+}
+.featured-card img {
+    border-radius: 12px;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+.featured-card h4 { margin: 10px 0; }
+.featured-card p { font-size: 0.9rem; color: #ccc; }
+
+/* CTA Section */
+.cta-section {
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+}
+.btn-large { font-size: 1.3rem; padding: 15px 30px; }
+
+.hero-section {
+    background:
+        linear-gradient(rgba(15,15,20,0.6), rgba(15,15,20,0.6)),
+        url('/static/uploads/packages/package_admin_20251229_160330_Screenshot_2025-09-26_203529.png')
+        no-repeat center center / cover;
+
+    color: #fff;
+    text-align: center;
+    padding: 120px 20px;
+    position: relative;
+}
+
+</style>
 </head>
 
 {% include "includes/general_navbar.html" %}
 
 <body>
 
-<header>
-    <h1>Travel Explorer</h1>
-    <p>Discover your next adventure — Luxury, Mid-range, or Budget</p>
-</header>
+<!-- HERO -->
+<section class="hero-section">
+    <div class="hero-content">
+        <h1>Travel Explorer</h1>
+        <p>Luxury, Mid-range, and Budget trips curated just for you.</p>
+        <!-- <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary"><i class="fas fa-user-plus"></i> Register</a>
+            <a href="{{ url_for('user_login') }}" class="btn btn-secondary"><i class="fas fa-sign-in-alt"></i> Login</a>
+        </div>
+    </div> -->
+</section>
 
-<div class="container">
-
-    <!-- Filter buttons -->
-    <div class="filters">
-        <button class="active" data-filter="all">All</button>
-        <button data-filter="luxury">Luxury</button>
-        <button data-filter="mid">Mid-range</button>
-        <button data-filter="budget">Budget</button>
+<!-- ABOUT -->
+<section class="about-section">
+    <div class="container">
+        <h2>About TravelPackages</h2>
+        <p>
+            TravelPackages is your ultimate travel companion. Explore worldwide destinations,
+            book luxury stays or budget-friendly trips, and make every journey unforgettable.
+        </p>
     </div>
+</section>
 
-    <!-- Packages grid -->
-    <div class="cards-grid">
-        {% for package in packages %}
-        <div class="card 
-            {% if package.package_tier.lower() == 'luxury' %}card-luxury{% endif %}
-            {% if package.package_tier.lower() == 'midrange' %}card-mid{% endif %}
-            {% if package.package_tier.lower() == 'budget' %}card-budget{% endif %}">
-            
-            <!-- Image -->
-            {% if package.image %}
-            <img src="{{ url_for('static', filename=package.image) }}" alt="{{ package.title }}">
-            {% else %}
-            <img src="{{ url_for('static', filename='assets/img/no-image.png') }}" alt="No Image">
-            {% endif %}
-
-            <!-- Card content -->
-            <div class="card-content">
-                <h3>{{ package.title }}</h3>
-                <p>{{ package.destination }} · {{ package.country }}</p>
-
-                <div class="card-tags">
-                    <span>{{ package.package_tier | capitalize }}</span>
-                </div>
-
-                <div class="card-details">
-                    <span><i class="fas fa-clock"></i> {{ package.duration_days }} days</span>
-                    <span><i class="fas fa-money-bill-wave"></i> ${{ package.price }}</span>
-                </div>
-
-                <p class="card-price">Best time: <span>{{ package.best_time or 'Anytime' }}</span></p>
-
-              <a class="btn btn-primary" href="{{ url_for('view_details', package_id=package.package_id) }}">
-    View Details
-</a>
-
+<!-- FEATURES -->
+<section class="features-section">
+    <div class="container">
+        <h2>Why Choose Us</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-plane-departure"></i>
+                <h3>Global Destinations</h3>
+                <p>From hidden gems to iconic landmarks, we cover it all.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-hotel"></i>
+                <h3>Comfort & Quality</h3>
+                <p>Luxury resorts or cozy stays — your comfort is our priority.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-wallet"></i>
+                <h3>Affordable Prices</h3>
+                <p>Packages that fit every budget without compromise.</p>
             </div>
         </div>
-        {% endfor %}
     </div>
+</section>
 
-</div>
+<!-- FEATURED PACKAGES PREVIEW -->
+<section class="featured-packages">
+    <div class="container">
+        <h2>Featured Trips</h2>
+        <div class="featured-cards">
+            {% for package in packages[:5] %}
+            <div class="featured-card">
+                {% if package.image %}
+                <img src="{{ url_for('static', filename=package.image) }}" alt="{{ package.title }}">
+                {% else %}
+                <img src="{{ url_for('static', filename='assets/img/no-image.png') }}" alt="No Image">
+                {% endif %}
+                <h4>{{ package.title }}</h4>
+                <p>{{ package.destination }} · {{ package.country }}</p>
+                <span>{{ package.package_tier | capitalize }} · ${{ package.price }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready for Your Next Adventure?</h2>
+        <p>Sign up today and explore curated trips around the globe.</p>
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-large"><i class="fas fa-plane"></i> Get Started</a>
+    </div>
+</section>
 
 <script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
 </body>
