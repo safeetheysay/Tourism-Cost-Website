@@ -283,7 +283,7 @@ def admin_update_package(package_id):
                 upload_dir = 'static/uploads/packages'
                 os.makedirs(upload_dir, exist_ok=True)
 
-                unique_name = f"package_{session['username']}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
+                unique_name = f"package_{session['username']}_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
                 filepath = os.path.join(upload_dir, unique_name)
                 file.save(filepath)
 
@@ -384,7 +384,7 @@ def admin_add_package():
         is_featured = int(request.form.get('is_featured', 0))
         is_active = int(request.form.get('is_active', 1))
 
-        updated_at = datetime.datetime.now()
+        updated_at = datetime.now()
 
         # ===== IMAGE UPLOAD =====
         picture_path = None
@@ -393,7 +393,7 @@ def admin_add_package():
             file = request.files['image']
             if file and file.filename != '':
                 filename = secure_filename(file.filename)
-                unique_name = f"package_{session['username']}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
+                unique_name = f"package_{session['username']}_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
 
                 upload_dir = 'static/uploads/packages'
                 os.makedirs(upload_dir, exist_ok=True)
