@@ -453,6 +453,64 @@ def view_details(package_id):
 
     return render_template('View_Packages.html', package=package, package_id=package_id, home=True)
 
+@app.route('/find_packages', methods=['GET', 'POST'])
+def find_packages():
+
+    if 'user_id' not in session or session['role'] != 'user':
+        flash("❌ Please login first")
+        return redirect(url_for('user_login'))
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    packages = []
+    budget = destination = country = tier = None
+
+    if request.method == 'POST':
+        budget = request.form.get('budget')
+        destination = request.form.get('destination')
+        country = request.form.get('country')
+        tier = request.form.get('package_tier')
+
+        query = "SELECT * FROM packages WHERE is_active = 1"
+        params = []
+
+        if budget:
+            query += " AND price <= %s"
+            params.append(budget)
+
+        if destination:
+            query += " AND destination LIKE %s"
+            params.append(f"%{destination}%")
+
+        if country:
+            query += " AND country LIKE %s"
+            params.append(f"%{country}%")
+
+        if tier:
+            query += " AND package_tier = %s"
+            params.append(tier)
+
+        cursor.execute(query, tuple(params))
+        packages = cursor.fetchall()
+
+    else:
+        # Show ALL packages
+        cursor.execute("SELECT * FROM packages WHERE is_active = 1")
+        packages = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return render_template(
+        'Find_Packages.html',
+        packages=packages,
+        budget=budget,
+        destination=destination,
+        country=country,
+        tier=tier
+    )
+
 @app.route('/logout', methods=['GET', 'POST'])
 def logout():
 
