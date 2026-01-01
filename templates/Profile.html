@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>User Dashboard | TravelPackages</title>
 
-<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/admin_dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/user_profile.css') }}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 </head>
@@ -16,60 +16,81 @@
 
 <div class="container">
 
+    <!-- ===== EXISTING HEADER (UNCHANGED) ===== -->
     <header>
         <h1>User Dashboard</h1>
         <p>Welcome, {{ user.username.capitalize() }}</p>
-        <p>Manage Packages below!</p>
-        <a href="{{ url_for('admin_add_package') }}">
-            <button class="btn-primary"><i class="fas fa-plus"></i> Find Packages</button>
+        <p>Manage your profile below</p>
+        <a href="{{ url_for('find_packages') }}">
+            <button class="btn-primary"><i class="fas fa-search"></i> Find Packages</button>
         </a>
     </header>
 
-    <div class="cards-grid">
+    <!-- ================= PROFILE UPDATE CARD ================= -->
+    <div class="profile-card">
 
-        {% for package in packages %}
-        <div class="card 
-            {% if package.package_tier.lower() == 'luxury' %}card-luxury{% endif %}
-            {% if package.package_tier.lower() == 'midrange' %}card-mid{% endif %}
-            {% if package.package_tier.lower() == 'budget' %}card-budget{% endif %}">
+        <!-- ===== PROFILE IMAGE ===== -->
+        <div class="profile-image-section">
+            <div class="profile-image">
+                {% if user.picture %}
+                    <img src="{{ url_for('static', filename=user.picture) }}" id="previewImg">
+                {% else %}
+                    <img src="{{ url_for('static', filename='assets/img/no-user.png') }}" id="previewImg">
+                {% endif %}
+            </div>
 
-            {% if package.image %}
-            <img src="{{ url_for('static', filename=package.image) }}" alt="{{ package.title }}">
-            {% else %}
-            <img src="{{ url_for('static', filename='assets/img/no-image.png') }}" alt="No Image">
-            {% endif %}
+            <div class="image-actions">
+                <label class="btn-secondary">
+                    <i class="fas fa-camera"></i> Change
+                    <input type="file" name="picture" hidden onchange="previewImage(event)">
+                </label>
 
-            <div class="card-content">
-                <h3>{{ package.title }}</h3>
-                <p>{{ package.destination }} · {{ package.country }}</p>
-
-                <div class="card-tags">
-                    <span>{{ package.package_tier | capitalize }}</span>
-                </div>
-
-                <div class="card-details">
-                    <span><i class="fas fa-clock"></i> {{ package.duration_days }} days</span>
-                    <span><i class="fas fa-money-bill-wave"></i> ${{ package.price }}</span>
-                </div>
-
-                <p class="card-price">Best time: <span>{{ package.best_time or 'Anytime' }}</span></p>
-
-                <div class="package-actions">
-                    <a href="{{ url_for('admin_update_package', package_id=package.package_id,next=url_for('admin_dashboard'))  }}">
-                        <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
-                    </a>
-                    <a href="{{ url_for('admin_delete_package', package_id=package.package_id) }}">
-                        <button class="btn-delete" onclick="return confirm('Do you want to Detele this Package?');"><i class="fas fa-trash"></i> Delete</button>
-                    </a>
-                </div>
+                <button class="btn-delete" type="button" onclick="removeImage()">
+                    <i class="fas fa-trash"></i> Remove
+                </button>
             </div>
         </div>
-        {% endfor %}
+
+        <!-- ===== PROFILE FORM ===== -->
+        <form method="POST" action="{{ url_for('user_update_profile') }}" enctype="multipart/form-data" class="profile-form">
+
+            <div class="filter-grid">
+
+                <input type="text" name="username" placeholder="Username" value="{{ user.username }}" required>
+
+                <input type="email" name="email" placeholder="Email" value="{{ user.email }}" required>
+
+                <input type="text" name="phone" placeholder="Phone Number" value="{{ user.phone or '' }}">
+
+                <input type="text" name="cnic" placeholder="CNIC" value="{{ user.cnic or '' }}">
+
+                <input type="password" name="password" placeholder="New Password">
+
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-save"></i> Update Profile
+                </button>
+            </div>
+
+        </form>
 
     </div>
 
 </div>
 
-<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+<script>
+function previewImage(event) {
+    const img = document.getElementById('previewImg');
+    img.src = URL.createObjectURL(event.target.files[0]);
+}
+
+function removeImage() {
+    const img = document.getElementById('previewImg');
+    img.src = "{{ url_for('static', filename='assets/img/no-user.png') }}";
+}
+</script>
+
 </body>
 </html>

@@ -176,3 +176,137 @@ header .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 30px r
     background:#222;
     transform:translateY(-2px);
 }
+/* ===========================
+   FILTER INPUTS – PREMIUM STYLE
+=========================== */
+.filter-form input,
+.filter-form select {
+    padding:0.75rem 1.2rem;
+    border-radius:50px;
+    border:1px solid rgba(255,255,255,0.08);
+    outline:none;
+    background: linear-gradient(145deg, #141414, #0f0f0f);
+    color:#fff;
+    font-size:0.9rem;
+    transition: all 0.3s ease;
+}
+
+/* Placeholder styling */
+.filter-form input::placeholder {
+    color:#777;
+}
+
+/* Hover effect */
+.filter-form input:hover,
+.filter-form select:hover {
+    border-color: rgba(255,65,108,0.4);
+}
+
+/* Focus glow effect */
+.filter-form input:focus,
+.filter-form select:focus {
+    border-color: #ff416c;
+    box-shadow:
+        0 0 0 2px rgba(255,65,108,0.25),
+        0 10px 30px rgba(255,65,108,0.35);
+    background:#111;
+}
+
+/* Remove ugly default select arrow (cross-browser) */
+.filter-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor:pointer;
+}
+
+/* Custom dropdown arrow */
+.filter-form select {
+    background-image:
+        linear-gradient(45deg, transparent 50%, #ff416c 50%),
+        linear-gradient(135deg, #ff416c 50%, transparent 50%);
+    background-position:
+        calc(100% - 20px) calc(50% - 4px),
+        calc(100% - 15px) calc(50% - 4px);
+    background-size:
+        6px 6px,
+        6px 6px;
+    background-repeat: no-repeat;
+    padding-right:2.5rem;
+}
+.input-wrap {
+    position:relative;
+}
+
+.input-wrap i {
+    position:absolute;
+    top:50%;
+    left:1rem;
+    transform:translateY(-50%);
+    color:#ff416c;
+    font-size:0.9rem;
+}
+
+.input-wrap input {
+    padding-left:2.8rem;
+}
+.filter-actions .btn-primary i {
+    margin-right:0.4rem;
+    transition: transform 0.3s ease;
+}
+
+.filter-actions .btn-primary:hover i {
+    transform: rotate(-10deg) scale(1.2);
+}
+/* ===========================
+   FIND PACKAGES BUTTON (NEON)
+=========================== */
+.filter-actions .btn-primary {
+    padding:0.75rem 2rem;
+    border:none;
+    border-radius:50px;
+    font-size:0.95rem;
+    font-weight:600;
+    letter-spacing:0.5px;
+    cursor:pointer;
+    color:#fff;
+    background: linear-gradient(135deg,#ff416c,#ff4b2b);
+    position:relative;
+    overflow:hidden;
+    transition: all 0.3s ease;
+}
+
+/* Shine animation */
+.filter-actions .btn-primary::before {
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+    transition:0.5s;
+}
+
+/* Hover magic */
+.filter-actions .btn-primary:hover::before {
+    left:100%;
+}
+
+.filter-actions .btn-primary:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow:
+        0 15px 40px rgba(255,65,108,0.6),
+        0 0 25px rgba(255,75,43,0.5);
+}
+
+/* Click feedback */
+.filter-actions .btn-primary:active {
+    transform: scale(0.96);
+    box-shadow:0 8px 20px rgba(255,65,108,0.4);
+}

@@ -57,7 +57,7 @@ def profile():
     cursor.close()
     conn.close()
 
-    return render_template('Profile.html',user=user, packages=packages)
+    return render_template('Profile.html',user=user, packages=packages, find=True)
 
 
 @app.route('/user_update_profile', methods=['GET','POST'])
