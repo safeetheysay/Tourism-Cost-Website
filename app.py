@@ -87,6 +87,121 @@ def user_update_profile():
 
     return render_template('Profile.html', user=user)
 
+@app.route('/update_profile', methods=['GET', 'POST'])
+def update_profile():
+    if 'user_id' not in session or session['role'] != 'user':
+        return redirect(url_for('user_login'))
+    
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM users WHERE id = %s", (session['user_id'],))
+    user = cursor.fetchone()
+
+    if not user:
+        flash("❌ User not found")
+        return redirect(url_for('user_login'))
+    
+    if request.method == 'POST':
+        
+        if 'remove_picture' in request.form:
+            if user['picture']:
+                old_image_path = os.path.join('static', user['picture'])
+                if os.path.exists(old_image_path):
+                    os.remove(old_image_path)
+            
+            cursor.execute("UPDATE users SET picture='' WHERE id=%s", (session['user_id'],))
+            session['picture'] = ''
+            
+            conn.commit()
+            cursor.close()
+            conn.close()
+            flash("✅ Profile picture removed successfully!")
+            return redirect(url_for('profile'))
+
+        user_id = session['user_id']
+        
+        username = request.form.get('username', user['username'])
+        email = request.form.get('email', user['email'])
+        phone = request.form.get('phone', user.get('phone', ''))
+        cnic = request.form.get('cnic', user.get('cnic', ''))
+        current_password = request.form.get('current_password', '')
+        new_password = request.form.get('new_password', '')
+        confirm_password = request.form.get('confirm_password', '')
+
+        picture_path = user['picture']
+
+        if 'picture' in request.files:
+            file = request.files['picture']
+            if file and file.filename != '' and allowed_file(file.filename):
+                if user['picture']:
+                    old_image_path = os.path.join('static', user['picture'])
+                    if os.path.exists(old_image_path):
+                        os.remove(old_image_path)
+                
+                filename = secure_filename(file.filename)
+                unique_filename = f"{username}_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{filename}"
+                filepath = os.path.join('static/uploads/users', unique_filename)
+                os.makedirs(os.path.dirname(filepath), exist_ok=True)
+                file.save(filepath)
+
+                try:
+                    img = Image.open(filepath)
+                    img.thumbnail((500, 500))
+                    img.save(filepath)
+                except:
+                    pass
+
+                picture_path = f"uploads/users/{unique_filename}"
+        
+        if username != user['username'] or email != user['email']:
+            cursor.execute("SELECT * FROM users WHERE (username = %s OR email = %s) AND id != %s", (username, email, session['user_id']))
+            if cursor.fetchone():
+                flash("❌ Username or Email already exists! Choose another username/email") 
+                cursor.close()
+                conn.close()
+                return redirect(url_for('update_profile'))
+
+        update_query = "UPDATE users SET username=%s, email=%s, phone=%s, cnic=%s, picture=%s WHERE id=%s"
+        cursor.execute(update_query, (username, email, phone, cnic, picture_path, session['user_id']))
+
+        if current_password and new_password and confirm_password:
+            if current_password != user['password']:
+                flash("❌ Current password is incorrect")
+                cursor.close()
+                conn.close()
+                return redirect(url_for('update_profile'))
+            
+            if new_password != confirm_password:
+                flash("❌ New password and confirm password do not match")
+                cursor.close()
+                conn.close()
+                return redirect(url_for('update_profile'))
+            
+            cursor.execute("UPDATE users SET password=%s, password_last_changed=%s WHERE id=%s", (new_password, datetime.now(), session['user_id']))
+            flash("✅ Password updated successfully!")  
+
+            
+        else:
+            flash("✅ Profile updated successfully!")
+
+        # Update session
+        session['email'] = email
+        session['username'] = username
+        session['picture'] = picture_path
+        session['phone'] = phone
+        session['cnic'] = cnic
+        if new_password:
+            session['password'] = new_password
+
+        conn.commit()
+        cursor.close()
+        conn.close()
+        
+        return redirect(url_for('profile'))
+    
+    return render_template('Profile.html', user=user)
+
 @app.route('/user_login', methods=['GET', 'POST'])
 def user_login():
     if request.method == 'POST':
@@ -342,6 +457,37 @@ def admin_update_package(package_id):
     return render_template('Edit_Package.html', package=package)
 
 
+
+@app.route('/delete_account', methods=['POST'])
+
+def delete_account():
+    user_id = session['user_id']
+    role = session['role']
+
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    if role == 'admin':
+        flash("⚠️ Admin accounts cannot be deleted")
+        return redirect(url_for('admin_profile'))
+    cursor.execute("SELECT picture FROM users WHERE id=%s", (user_id,))
+    user = cursor.fetchone()
+    if user and user['picture']:
+        pic_path = os.path.join(app.root_path,'static', user['picture'])
+
+        if os.path.exists(pic_path):
+            os.remove(pic_path)
+
+    cursor.execute("DELETE from users WHERE id=%s", (user_id,))
+
+    conn.commit()
+    conn.close()
+    cursor.close()
+            
+    session.clear()
+    flash("✅ Your account has been deleted Successfully")
+    return redirect(url_for('user_login'))
+ 
 @app.route('/admin/delete_package/<int:package_id>')
 def admin_delete_package(package_id):
     if 'user_id' not in session or session.get('role') != 'admin':

@@ -58,3 +58,12 @@ setTimeout(() => {
     });
 }, 3500);
 
+function previewImage(event) {
+  document.getElementById('previewImg').src =
+    URL.createObjectURL(event.target.files[0]);
+}
+
+function removeImage() {
+  document.getElementById('previewImg').src =
+    "{{ url_for('static', filename='assets/img/no-user.png') }}";
+}

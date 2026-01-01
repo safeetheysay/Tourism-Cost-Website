@@ -5,91 +5,241 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>User Dashboard | TravelPackages</title>
 
-<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/user_profile.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/bootstrap.css') }}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body { background:#0e0e0e; color:#f4f4f4; }
+.container { max-width:1200px; margin:auto; padding:2rem; }
+.dashboard-card { background: linear-gradient(145deg,#141414,#0b0b0b); border-radius:14px; padding:1.8rem; box-shadow:0 0 20px rgba(0,229,255,0.08); margin-bottom:2rem; text-align:center; }
+.profile-card { background:#121212; border-left:5px solid #00e5ff; border-radius:14px; padding:2rem; display:flex; flex-direction:column; gap:2rem; box-shadow:0 0 25px rgba(0,229,255,0.12); }
+.profile-image-section { text-align:center; margin:auto; }
+.profile-image-section img { width:180px; height:180px; object-fit:cover; border-radius:50%; border:3px solid #00e5ff; box-shadow:0 0 15px rgba(0,229,255,0.4); }
+.image-actions { display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap; margin-top:1rem; }
+.form-group { margin-bottom:1.5rem; }
+.input-group { display:flex; gap:0.5rem; align-items:center; }
+.input-group input { flex:1; background:#0e0e0e; border:1px solid #222; padding:12px; border-radius:10px; color:#fff; outline:none; }
+.input-group input:focus { border-color:#00e5ff; box-shadow:0 0 10px rgba(0,229,255,0.4); }
+.btn-primary,.btn-warning,.btn-success,.btn-default,.btn-delete { padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer; transition:0.3s; border:none; }
+.btn-primary { background:linear-gradient(135deg,#00e5ff,#0066ff); color:#000; }
+.btn-primary:hover { box-shadow:0 0 15px rgba(0,229,255,0.6); }
+.btn-warning { background:#1e1e1e; color:#00e5ff; border:1px solid #00e5ff !important; }
+.btn-warning:hover { background:#00e5ff; color:#000; }
+.btn-success { background:#00e676; color:#000; }
+.btn-success:hover { box-shadow:0 0 10px #00e676; }
+.btn-delete { background:#2a0000; color:#ff4d4d; border:1px solid #ff4d4d; }
+.btn-delete:hover { background:#ff4d4d; color:#000; }
+.modal-content { background:#121212; color:#f4f4f4; border-radius:14px; }
+.modal-header, .modal-footer { border:none; }
+footer { text-align:center; margin-top:3rem; }
+.edit-input { background:#0e0e0e !important; border:1px solid #00e5ff !important; padding:12px; border-radius:10px; color:#fff; outline:none; width:100%; margin-bottom:10px; }
+.edit-input:focus { box-shadow:0 0 10px rgba(0,229,255,0.4) !important; }
+@media(max-width:768px){ .input-group { flex-direction:column; } .image-actions { flex-direction:column; } }
+</style>
 </head>
+<body>
 
 {% include "includes/user_navbar.html" %}
 
-<body>
-
 <div class="container">
+  <div class="dashboard-card text-center">
+    <h3>👤 {{ session.username.capitalize() }}'s Dashboard</h3>
+    <p>Welcome! Manage your profile below.</p>
+  </div>
 
-    <!-- ===== EXISTING HEADER (UNCHANGED) ===== -->
-    <header>
-        <h1>User Dashboard</h1>
-        <p>Welcome, {{ user.username.capitalize() }}</p>
-        <p>Manage your profile below</p>
-        <a href="{{ url_for('find_packages') }}">
-            <button class="btn-primary"><i class="fas fa-search"></i> Find Packages</button>
-        </a>
-    </header>
+  <div class="profile-card">
 
-    <!-- ================= PROFILE UPDATE CARD ================= -->
-    <div class="profile-card">
+    <!-- PROFILE IMAGE -->
+    <div class="profile-image-section">
+      {% if session.get('picture') %}
+      <img id="profile-preview" src="{{ url_for('static', filename=session.picture) }}">
+      {% else %}
+      <img id="profile-preview" src="{{ url_for('static', filename='assets/img/no-user.png') }}">
+      {% endif %}
 
-        <!-- ===== PROFILE IMAGE ===== -->
-        <div class="profile-image-section">
-            <div class="profile-image">
-                {% if user.picture %}
-                    <img src="{{ url_for('static', filename=user.picture) }}" id="previewImg">
-                {% else %}
-                    <img src="{{ url_for('static', filename='assets/img/no-user.png') }}" id="previewImg">
-                {% endif %}
-            </div>
-
-            <div class="image-actions">
-                <label class="btn-secondary">
-                    <i class="fas fa-camera"></i> Change
-                    <input type="file" name="picture" hidden onchange="previewImage(event)">
-                </label>
-
-                <button class="btn-delete" type="button" onclick="removeImage()">
-                    <i class="fas fa-trash"></i> Remove
-                </button>
-            </div>
+      <form id="profile-pic-form" method="POST" action="{{ url_for('update_profile') }}" enctype="multipart/form-data">
+        <input type="hidden" name="action" value="update_picture">
+        <input type="hidden" id="remove_pic_flag" name="remove_pic" value="false">
+        <div class="image-actions">
+          <input type="file" id="profile-pic-input" name="profile_pic" style="display:none;" onchange="previewProfilePic(event)">
+          <button type="button" class="btn btn-primary btn-sm" id="change-pic-btn" onclick="document.getElementById('profile-pic-input').click()">📷 Change</button>
+          <button type="button" class="btn btn-danger btn-sm" id="remove-btn" onclick="removeProfilePic()">🗑️ Remove</button>
+          <button type="submit" class="btn btn-success btn-sm" id="save-pic-btn" style="display:none;">✅ Save</button>
+          <button type="button" class="btn btn-default btn-sm" id="cancel-pic-btn" style="display:none;" onclick="cancelProfilePic()">❌ Cancel</button>
         </div>
-
-        <!-- ===== PROFILE FORM ===== -->
-        <form method="POST" action="{{ url_for('user_update_profile') }}" enctype="multipart/form-data" class="profile-form">
-
-            <div class="filter-grid">
-
-                <input type="text" name="username" placeholder="Username" value="{{ user.username }}" required>
-
-                <input type="email" name="email" placeholder="Email" value="{{ user.email }}" required>
-
-                <input type="text" name="phone" placeholder="Phone Number" value="{{ user.phone or '' }}">
-
-                <input type="text" name="cnic" placeholder="CNIC" value="{{ user.cnic or '' }}">
-
-                <input type="password" name="password" placeholder="New Password">
-
-            </div>
-
-            <div class="filter-actions">
-                <button type="submit" class="btn-primary">
-                    <i class="fas fa-save"></i> Update Profile
-                </button>
-            </div>
-
-        </form>
-
+      </form>
     </div>
 
+    <!-- PROFILE FORM -->
+    <form method="POST" action="{{ url_for('update_profile') }}">
+      <input type="hidden" name="action" value="update_profile">
+      {% for field,label in [('username','Username'),('email','Email'),('phone','Phone'),('cnic','CNIC')] %}
+      <div class="form-group">
+        <label>{{ label }}</label>
+        <div class="input-group" id="{{ field }}-display-group">
+          <input type="text" class="form-control" value="{{ session.get(field,'') }}" readonly id="{{ field }}-display">
+          <button type="button" class="btn btn-warning" onclick="toggleEdit('{{ field }}')">✏️ Edit</button>
+        </div>
+        <div id="{{ field }}-edit" style="display:none; margin-top:5px;">
+          <input type="text" class="edit-input" name="{{ field }}" value="{{ session.get(field,'') }}">
+          <div class="mt-2">
+            <button type="submit" class="btn btn-success btn-sm">💾 Save</button>
+            <button type="button" class="btn btn-default btn-sm" onclick="toggleEdit('{{ field }}',true)">❌ Cancel</button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </form>
+
+    <!-- PASSWORD FORM -->
+    <form method="POST" action="{{ url_for('update_profile') }}">
+      <input type="hidden" name="action" value="change_password">
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-group">
+          <input type="password" class="form-control" value="••••••••" readonly>
+          <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#passwordModal">✏️ Change Password</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- DELETE ACCOUNT FORM -->
+    <form id="delete-account-form" method="POST" action="{{ url_for('delete_account') }}">
+      <input type="hidden" name="action" value="delete_account">
+      <button type="button" class="btn btn-delete mt-3" onclick="confirmDelete()">
+        Delete Account
+      </button>
+    </form>
+
+  </div>
 </div>
 
+<!-- PASSWORD MODAL -->
+<div class="modal fade" id="passwordModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="POST" action="{{ url_for('update_profile') }}">
+        <input type="hidden" name="action" value="change_password">
+        <div class="modal-header">
+          <h5 class="modal-title">Change Password</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="password" class="form-control mb-2" name="current_password" placeholder="Current Password" required>
+          <input type="password" class="form-control mb-2" name="new_password" placeholder="New Password" required>
+          <input type="password" class="form-control" name="confirm_password" placeholder="Confirm New Password" required>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">💾 Update Password</button>
+          <button type="button" class="btn btn-default" data-bs-dismiss="modal">❌ Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>TravelPackages - Manage Your Profile</p>
+</footer>
+
+<script src="{{ url_for('static', filename='assets/js/jquery-1.11.3.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/bootstrap.js') }}"></script>
 <script>
-function previewImage(event) {
-    const img = document.getElementById('previewImg');
-    img.src = URL.createObjectURL(event.target.files[0]);
+let originalPic = document.getElementById('profile-preview') ? document.getElementById('profile-preview').src : null;
+let isPictureChanged = false;
+let isPictureRemoved = false;
+
+function toggleEdit(field, cancel=false){
+    const displayGroup = document.getElementById(field+'-display-group');
+    const editDiv = document.getElementById(field+'-edit');
+    
+    if(cancel){
+        editDiv.style.display='none';
+        displayGroup.style.display='flex';
+    } else {
+        editDiv.style.display='block';
+        displayGroup.style.display='none';
+    }
 }
 
-function removeImage() {
-    const img = document.getElementById('previewImg');
-    img.src = "{{ url_for('static', filename='assets/img/no-user.png') }}";
+function previewProfilePic(event){
+    const preview = document.getElementById('profile-preview');
+    const file = event.target.files[0];
+    
+    if(file){
+        const reader = new FileReader();
+        reader.onload = function(e){
+            preview.src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+        
+        // Set flag for picture change
+        isPictureChanged = true;
+        document.getElementById('remove_pic_flag').value = 'false';
+        
+        // Show save/cancel, hide change/remove
+        document.getElementById('save-pic-btn').style.display='inline-block';
+        document.getElementById('cancel-pic-btn').style.display='inline-block';
+        document.getElementById('change-pic-btn').style.display='none';
+        document.getElementById('remove-btn').style.display='none';
+    }
 }
+
+function removeProfilePic(){
+    const preview = document.getElementById('profile-preview');
+    preview.src = "{{ url_for('static', filename='assets/img/no-user.png') }}";
+    
+    // Clear the file input
+    document.getElementById('profile-pic-input').value = '';
+    
+    // Set flags
+    isPictureRemoved = true;
+    isPictureChanged = false;
+    document.getElementById('remove_pic_flag').value = 'true';
+    
+    // Show save/cancel, hide change/remove
+    document.getElementById('save-pic-btn').style.display='inline-block';
+    document.getElementById('cancel-pic-btn').style.display='inline-block';
+    document.getElementById('change-pic-btn').style.display='none';
+    document.getElementById('remove-btn').style.display='none';
+}
+
+function cancelProfilePic(){
+    const preview = document.getElementById('profile-preview');
+    if(originalPic) preview.src = originalPic;
+    
+    // Clear the file input
+    document.getElementById('profile-pic-input').value = '';
+    
+    // Reset flags
+    isPictureChanged = false;
+    isPictureRemoved = false;
+    document.getElementById('remove_pic_flag').value = 'false';
+    
+    // Restore original button states
+    document.getElementById('save-pic-btn').style.display='none';
+    document.getElementById('cancel-pic-btn').style.display='none';
+    document.getElementById('change-pic-btn').style.display='inline-block';
+    document.getElementById('remove-btn').style.display='inline-block';
+}
+
+function confirmDelete() {
+    if(confirm('Are you sure? This action cannot be undone! All your data will be permanently deleted.')) {
+        document.getElementById('delete-account-form').submit();
+    }
+}
+
+// Handle profile picture form submission
+document.getElementById('profile-pic-form').addEventListener('submit', function(e) {
+    // Check if there's actually a change to submit
+    if (!isPictureChanged && !isPictureRemoved) {
+        e.preventDefault();
+        alert('No changes to save!');
+        return false;
+    }
+    return true;
+});
 </script>
 
 </body>
