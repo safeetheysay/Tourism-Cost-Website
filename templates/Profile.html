@@ -50,7 +50,7 @@ footer { text-align:center; margin-top:3rem; }
 
   <div class="profile-card">
 
-    <!-- PROFILE IMAGE -->
+    <!-- PROFILE IMAGE SECTION -->
     <div class="profile-image-section">
       {% if session.get('picture') %}
       <img id="profile-preview" src="{{ url_for('static', filename=session.picture) }}">
@@ -58,11 +58,11 @@ footer { text-align:center; margin-top:3rem; }
       <img id="profile-preview" src="{{ url_for('static', filename='assets/img/no-user.png') }}">
       {% endif %}
 
+      <!-- Profile Picture Form -->
       <form id="profile-pic-form" method="POST" action="{{ url_for('update_profile') }}" enctype="multipart/form-data">
-        <input type="hidden" name="action" value="update_picture">
-        <input type="hidden" id="remove_pic_flag" name="remove_pic" value="false">
+        <input type="hidden" id="remove_pic_flag" name="remove_picture" value="">
         <div class="image-actions">
-          <input type="file" id="profile-pic-input" name="profile_pic" style="display:none;" onchange="previewProfilePic(event)">
+          <input type="file" id="profile-pic-input" name="picture" style="display:none;" onchange="previewProfilePic(event)" accept="image/*">
           <button type="button" class="btn btn-primary btn-sm" id="change-pic-btn" onclick="document.getElementById('profile-pic-input').click()">📷 Change</button>
           <button type="button" class="btn btn-danger btn-sm" id="remove-btn" onclick="removeProfilePic()">🗑️ Remove</button>
           <button type="submit" class="btn btn-success btn-sm" id="save-pic-btn" style="display:none;">✅ Save</button>
@@ -71,9 +71,8 @@ footer { text-align:center; margin-top:3rem; }
       </form>
     </div>
 
-    <!-- PROFILE FORM -->
+    <!-- PROFILE FIELDS FORM -->
     <form method="POST" action="{{ url_for('update_profile') }}">
-      <input type="hidden" name="action" value="update_profile">
       {% for field,label in [('username','Username'),('email','Email'),('phone','Phone'),('cnic','CNIC')] %}
       <div class="form-group">
         <label>{{ label }}</label>
@@ -92,21 +91,17 @@ footer { text-align:center; margin-top:3rem; }
       {% endfor %}
     </form>
 
-    <!-- PASSWORD FORM -->
-    <form method="POST" action="{{ url_for('update_profile') }}">
-      <input type="hidden" name="action" value="change_password">
-      <div class="form-group">
-        <label>Password</label>
-        <div class="input-group">
-          <input type="password" class="form-control" value="••••••••" readonly>
-          <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#passwordModal">✏️ Change Password</button>
-        </div>
+    <!-- PASSWORD SECTION -->
+    <div class="form-group">
+      <label>Password</label>
+      <div class="input-group">
+        <input type="password" class="form-control" value="••••••••" readonly>
+        <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#passwordModal">✏️ Change Password</button>
       </div>
-    </form>
+    </div>
 
-    <!-- DELETE ACCOUNT FORM -->
+    <!-- DELETE ACCOUNT -->
     <form id="delete-account-form" method="POST" action="{{ url_for('delete_account') }}">
-      <input type="hidden" name="action" value="delete_account">
       <button type="button" class="btn btn-delete mt-3" onclick="confirmDelete()">
         Delete Account
       </button>
@@ -120,7 +115,6 @@ footer { text-align:center; margin-top:3rem; }
   <div class="modal-dialog">
     <div class="modal-content">
       <form method="POST" action="{{ url_for('update_profile') }}">
-        <input type="hidden" name="action" value="change_password">
         <div class="modal-header">
           <h5 class="modal-title">Change Password</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -148,7 +142,6 @@ footer { text-align:center; margin-top:3rem; }
 <script>
 let originalPic = document.getElementById('profile-preview') ? document.getElementById('profile-preview').src : null;
 let isPictureChanged = false;
-let isPictureRemoved = false;
 
 function toggleEdit(field, cancel=false){
     const displayGroup = document.getElementById(field+'-display-group');
@@ -174,9 +167,8 @@ function previewProfilePic(event){
         }
         reader.readAsDataURL(file);
         
-        // Set flag for picture change
         isPictureChanged = true;
-        document.getElementById('remove_pic_flag').value = 'false';
+        document.getElementById('remove_pic_flag').value = '';
         
         // Show save/cancel, hide change/remove
         document.getElementById('save-pic-btn').style.display='inline-block';
@@ -193,9 +185,8 @@ function removeProfilePic(){
     // Clear the file input
     document.getElementById('profile-pic-input').value = '';
     
-    // Set flags
-    isPictureRemoved = true;
-    isPictureChanged = false;
+    // Set remove flag
+    isPictureChanged = true;
     document.getElementById('remove_pic_flag').value = 'true';
     
     // Show save/cancel, hide change/remove
@@ -211,17 +202,15 @@ function cancelProfilePic(){
     
     // Clear the file input
     document.getElementById('profile-pic-input').value = '';
-    
-    // Reset flags
-    isPictureChanged = false;
-    isPictureRemoved = false;
-    document.getElementById('remove_pic_flag').value = 'false';
+    document.getElementById('remove_pic_flag').value = '';
     
     // Restore original button states
     document.getElementById('save-pic-btn').style.display='none';
     document.getElementById('cancel-pic-btn').style.display='none';
     document.getElementById('change-pic-btn').style.display='inline-block';
     document.getElementById('remove-btn').style.display='inline-block';
+    
+    isPictureChanged = false;
 }
 
 function confirmDelete() {
@@ -233,7 +222,7 @@ function confirmDelete() {
 // Handle profile picture form submission
 document.getElementById('profile-pic-form').addEventListener('submit', function(e) {
     // Check if there's actually a change to submit
-    if (!isPictureChanged && !isPictureRemoved) {
+    if (!isPictureChanged) {
         e.preventDefault();
         alert('No changes to save!');
         return false;
