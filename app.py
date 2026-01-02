@@ -178,14 +178,14 @@ def update_profile():
                 conn.close()
                 return redirect(url_for('update_profile'))
             
-            cursor.execute("UPDATE users SET password=%s, password_last_changed=%s WHERE id=%s", (new_password, datetime.now(), session['user_id']))
+            cursor.execute("UPDATE users SET password=%s WHERE id=%s", (new_password, session['user_id']))
             flash("✅ Password updated successfully!")  
 
             
         else:
             flash("✅ Profile updated successfully!")
 
-        # Update session
+        
         session['email'] = email
         session['username'] = username
         session['picture'] = picture_path
