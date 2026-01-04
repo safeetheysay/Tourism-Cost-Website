@@ -654,7 +654,8 @@ def find_packages():
         budget=budget,
         destination=destination,
         country=country,
-        tier=tier
+        tier=tier,
+        home=True
     )
 
 @app.route('/logout', methods=['GET', 'POST'])
